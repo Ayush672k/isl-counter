@@ -1,0 +1,9 @@
+vendor/
+datasets/
+*.zip
+*.tar
+*.tar.gz
+*.mp4
+*.avi
+__pycache__/
+.venv/
