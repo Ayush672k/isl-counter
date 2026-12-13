@@ -7,8 +7,8 @@ Two scores, because "researched" and "built" were getting mixed.
 | | Out of 100 | Meaning |
 |---|---|---|
 | Researched | **85** | The isolated-sign system, both directions, is now a page plus MIT code, not only a paper. Sentence translation is still a weak demo. |
-| Prebuilt, for this product | **35** | Their demos and MIT training code exist. Your forty phrases, your model, and your screen do not. |
-| Possible, if a fluent signer will film, or if FDMSE grants the clips | **80** | Both directions exist as RKMVERI demos. See `parts.md`. The demos were opened, not driven with a test sign. |
+| Prebuilt, for this product | **50** | Their public demos already do one gloss each way. Tested in `tested.md`. Your own screen, and six counter words, are still missing. |
+| Possible, if a fluent signer will film, or if FDMSE grants the clips | **80** | Both demos answered correctly on a short test. See `tested.md`. The avatar itself was not watched. |
 | Possible, with no signer | **35** | A pipeline demo: speech to text, landmarks on screen, an INCLUDE or fingerspelling model. It is not ISL communication. |
 | Possible, as open ISL translation | **20** | iSign's pose-to-text weights exist. The published sentence scores sit around BLEU-4 3 to 8. That demo looks broken. |
 
