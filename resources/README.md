@@ -10,6 +10,8 @@ Problem 8 is an Indian Sign Language counter, not a general translator. This fol
 | [tested.md](tested.md) | What was called, what came back, and which counter words are missing. |
 | [ask.md](ask.md) | Who to email for a non-commercial student demo, and who you do not need to email. |
 | [social.md](social.md) | X and Reddit posts that name a repo or a dataset. LinkedIn snippets are marked listed. |
+| [decision.md](decision.md) | Stay on sign. Lip reading is not this topic. What fluency we will claim. |
+| [topic-20.md](topic-20.md) | The other shortlisted topic. What inspection code and data already exist, and the score. |
 
 Long lists, not repeated here:
 
