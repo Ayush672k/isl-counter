@@ -6,9 +6,9 @@ Two scores, because "researched" and "built" were getting mixed.
 
 | | Out of 100 | Meaning |
 |---|---|---|
-| Researched | **80** | We know the datasets, the weights, the pipelines, and the traps. The remaining 20 is cards we listed and did not open, truncated GitHub slugs from X, and LinkedIn, which did not open. |
-| Prebuilt, for this product | **30** | Code and some ISL weights exist. The counter's own signs, its model, and its screen do not. |
-| Possible, if a fluent signer will film | **75** | Both directions, as a capstone. Not as a product that works for any deaf person in India. |
+| Researched | **85** | The isolated-sign system, both directions, is now a page plus MIT code, not only a paper. Sentence translation is still a weak demo. |
+| Prebuilt, for this product | **35** | Their demos and MIT training code exist. Your forty phrases, your model, and your screen do not. |
+| Possible, if a fluent signer will film, or if FDMSE grants the clips | **80** | Both directions exist as RKMVERI demos. See `parts.md`. The demos were opened, not driven with a test sign. |
 | Possible, with no signer | **35** | A pipeline demo: speech to text, landmarks on screen, an INCLUDE or fingerspelling model. It is not ISL communication. |
 | Possible, as open ISL translation | **20** | iSign's pose-to-text weights exist. The published sentence scores sit around BLEU-4 3 to 8. That demo looks broken. |
 
