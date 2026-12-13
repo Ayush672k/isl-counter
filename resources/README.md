@@ -5,6 +5,7 @@ Problem 8 is an Indian Sign Language counter, not a general translator. This fol
 | File | What it is |
 |---|---|
 | [status.md](status.md) | How much of topic 8 is already built, how much is only researched, and what is still possible. |
+| [ask.md](ask.md) | Who to email for a non-commercial student demo, and who you do not need to email. |
 | [social.md](social.md) | X and Reddit posts that name a repo or a dataset. LinkedIn snippets are marked listed. |
 
 Long lists, not repeated here:
