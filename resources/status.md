@@ -1,18 +1,28 @@
-# Topic 8, scored against what we actually have
+# Topic 8, scored after the live test
 
-The product is still the counter. A hearing person speaks. The app plays one recorded ISL clip. A webcam turns about 40 ISL signs into text, with one signer held out and an unsure class. Open translation is a different project.
+The product is still the counter. One gloss at a time. Not open translation.
 
-Two scores, because "researched" and "built" were getting mixed.
+The test is `tested.md`. Three studio clips were real signs. Text "where is the college office" came back as Office, College, Where. Their own Hello clip was recognized as Hello. The avatar was not watched. Six counter words are missing.
 
-| | Out of 100 | Meaning |
+| Question | Out of 100 | Why |
 |---|---|---|
-| Researched | **85** | The isolated-sign system, both directions, is now a page plus MIT code, not only a paper. Sentence translation is still a weak demo. |
-| Prebuilt, for this product | **50** | Their public demos already do one gloss each way. Tested in `tested.md`. Your own screen, and six counter words, are still missing. |
-| Possible, if a fluent signer will film, or if FDMSE grants the clips | **80** | Both demos answered correctly on a short test. See `tested.md`. The avatar itself was not watched. |
-| Possible, with no signer | **35** | A pipeline demo: speech to text, landmarks on screen, an INCLUDE or fingerspelling model. It is not ISL communication. |
-| Possible, as open ISL translation | **20** | iSign's pose-to-text weights exist. The published sentence scores sit around BLEU-4 3 to 8. That demo looks broken. |
+| Researched | **90** | Both directions were called, not only listed. The avatar is the remaining hole. |
+| Already works, on their site | **75** | The behavior ran. One recognition clip, their own studio, and no look at the avatar, so not 90. |
+| Possible, as a capstone | **85** | Show their pages, and add only the six missing words. Was 80 before the calls came back. |
+| Possible, as our own app with their clips | **70** | The files are the right shape. The footer reserves them. |
+| Possible, with no email and no new filming | **45** | Their pages can be opened in the room. An offline app cannot play those clips. |
+| Possible, as open ISL translation | **20** | Unchanged. Sentence scores stay around BLEU-4 3 to 8. |
 
-The prebuilt score moved from about 25 to 30 after the Hugging Face and GitHub dumps. The new finds are pipeline code and ISL weights for someone else's vocabulary. They are not the counter.
+The old "prebuilt 50" mixed their working demo with our empty screen. Those are split above.
+
+## Next step
+
+Do not send the dataset letter. The 40,033 videos are not what the demo needs.
+
+1. Leave their servers alone today. Generation is at 2/10 and recognition at 1/10.
+2. Tomorrow, one animation only. Watch it. If a person cannot read the avatar, the exam uses their dictionary video, not the avatar.
+3. The only words still worth an email, or a camera, are fee, receipt, form, admission, queue, and cash. Everything else in the counter list is already a title in their 2,002.
+4. Our screen comes after that. Speech to text, then their gloss if the word is in the list. Do not hotlink the mp4s into the app until they allow it. Opening their page does not need a letter.
 
 ## Already on the shelf
 
@@ -34,26 +44,21 @@ The prebuilt score moved from about 25 to 30 after the Hugging Face and GitHub d
 
 **Dictionaries you may watch and may not ship.** Talking Hands, 1,344 signs, all rights reserved. ISLRTC's dictionary site did not load from this machine.
 
-## Not built, and no repo removes it
+## Not ours yet
 
-| Left | Why the shelf does not cover it |
+| Left | Why |
 |---|---|
-| The 40 counter phrases, filmed by a fluent signer | INCLUDE's 263 words are not "roll number" or "fee receipt". Talking Hands cannot be embedded. |
-| A model that knows those 40 signs | Every ISL checkpoint above uses a different label set. You retrain. |
-| More than one signer, so one can be held out | Sooryak12, the honest student result, finished at 3 phrases filmed with friends. |
-| The unsure class and the number on the slide | Papers describe the split. Nobody published it for your counter. |
-| One screen with both directions | Spaces exist. The speech-to-sign Space is three emojis. The 76-class Space was asleep. |
+| fee, receipt, form, admission, queue, cash | Not in the 2,002 titles. See `tested.md`. |
+| A look at the avatar | The generator returned bone rotations. Nobody watched them. |
+| Our screen | Their two pages are the demo. We have not wrapped them. |
+| Permission to put their mp4 inside our app | The clips are good. The footer says all rights reserved. |
 
-## What the social posts changed
+## What to build
 
-They did not raise the prebuilt score. The ASL posts confirm the pipeline: [drxyu/signtalk](https://github.com/drxyu/signtalk) is a real-time ASL translator page that returns 200, and a Reddit user rebuilt WLASL onto Kaggle because half the original links are dead. The only ISL post that names data is the INCLUDE author saying the videos are on Hugging Face. Nobody posted a finished ISL speech-to-sign repo. LinkedIn stayed a login wall, so those snippets are not resources.
+1. Do not email for the full FDMSE set.
+2. Watch one avatar tomorrow, then stop.
+3. Film or request only the six missing words.
+4. A thin page: speech to text, match a title they already have, and for the exam open their player. Our own player waits on a yes.
+5. Keep iSign off the main slide. It is the sentence system, and that demo looks weak.
 
-## What to build with this shelf
-
-1. Speech to text with Whisper. English is enough. Hindi is a translation call at the end, or skip it.
-2. Forty phrases. Film them with one fluent signer. Do not scrape Talking Hands.
-3. Play that clip when the text matches. `vendor/speech-to-isl` is the pattern.
-4. The other direction: MediaPipe, then the Kaggle landmark loop, trained on your clips. If you only have one signer, say so, and do not invent a held-out number.
-5. Keep iSign T5 and the INCLUDE weights as a second screen, labeled with whose data they were trained on. Do not call that screen the counter.
-
-That is a capstone. Step 2 is the one that can still make it impossible. The code is no longer the reason it would fail.
+The code is not the risk. The six words, the avatar, and the licence are.
