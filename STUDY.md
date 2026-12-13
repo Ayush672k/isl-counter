@@ -44,9 +44,22 @@ https://github.com/AI4Bharat/OpenHands/releases/tag/checkpoints_v1
 - NIELIT SignVert has a demo post and no paper, repo, or weights.
 - Sentence translation on iSign tops out around BLEU-4 3 to 8 in the papers that publish a model score. That task is not the capstone.
 
-## 5. Where the long notes are
+## 5. ASL and other sign languages, as code only
+
+The product stays ISL. A landmark classifier, a text-to-gloss trainer, and a video player can come from ASL. The signs cannot. Each model found on Hugging Face is in `docs/inbox/05-pipeline-models.md`.
+
+The three that are worth opening while you write the pipeline:
+
+- [sign/kaggle-asl-signs-1st-place](https://huggingface.co/sign/kaggle-asl-signs-1st-place) — MIT, landmarks to one word. Retrain it. Do not keep the ASL labels.
+- [Suyash2205/signbridge-t5-base-asl-gloss](https://huggingface.co/Suyash2205/signbridge-t5-base-asl-gloss) — English text to a gloss list. Their honest BLEU-4 is 95.13 on sentences that were not in training. The glosses are ASL-in-English-word-order, not ISL.
+- [manavdhamecha77/iSign-t5-pose-to-text](https://huggingface.co/manavdhamecha77/iSign-t5-pose-to-text) — this one is already ISL. Pose keypoints to an English sentence. Six T5 checkpoints.
+
+There is still no speech-to-sign model on Hugging Face. The Space with that name is an emoji dictionary.
+
+## 6. Where the long notes are
 
 - `docs/inbox/01-papers.md` — papers, the split behind each number, and whether the code URL returned 200 or 404.
 - `docs/inbox/02-code-hubs.md` — GitHub, Hugging Face, Kaggle, with the alphabet-versus-word label.
 - `docs/inbox/03-social.md` — Reddit threads and X posts that name a project.
 - `docs/inbox/04-adjacent.md` — licences, MediaPipe, OpenHands weights, what not to ship.
+- `docs/inbox/05-pipeline-models.md` — every Hugging Face model and Space from the speech/sign search, and which stage of the pipeline it can sit in.
