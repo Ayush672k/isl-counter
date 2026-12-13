@@ -43,8 +43,9 @@ Dataset files are not in this repo. Links only.
 - ~4,700 words. Method is one-shot transfer from ASL because each word has almost no video. Download not found. Wrong set for a Keras model.
 
 ### ISLTranslate
-- Paper: https://aclanthology.org/2023.findings-acl.436/ (**listed**, cited from the CISLR/iSign pages)
-- ~31k ISL–English pairs, ISLRTC videos. ACL 2023. Code repo not opened yet.
+- Paper: https://aclanthology.org/2023.findings-acl.665/ (**opened**). The old link `.436` is a different paper. Corrected 2026-12-13.
+- Code: https://github.com/Exploration-Lab/ISLTranslate (**opened**, HTTP 200)
+- 31,222 ISL–English pairs. The model baseline on their test split is BLEU-4 6.09. The figure 48.93 is agreement between the dataset’s own English labels, not a translation score.
 
 ## Speech → picture, not recognition
 
