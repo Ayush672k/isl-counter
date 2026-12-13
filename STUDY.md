@@ -2,6 +2,10 @@
 
 Written 2026-12-13 after the four research lanes. Full tables are in `docs/inbox/`. This page is the order to read them. Numbers below are the authors' numbers on the authors' splits.
 
+## 0. Status
+
+The score for topic 8, and the folder of posts, is in `resources/`. Read `resources/status.md` before the long dumps.
+
 ## 1. The two pieces of the capstone
 
 **Sign → text.** Start in `vendor/INCLUDE` (already cloned). The pipeline is MediaPipe keypoints, then a small model. The videos stay on Zenodo (56.8 GB). Do not download them yet.

@@ -1,0 +1,16 @@
+# Resources
+
+Problem 8 is an Indian Sign Language counter, not a general translator. This folder is the short list. The long dumps stay in `docs/inbox/`.
+
+| File | What it is |
+|---|---|
+| [status.md](status.md) | How much of topic 8 is already built, how much is only researched, and what is still possible. |
+| [social.md](social.md) | X and Reddit posts that name a repo or a dataset. LinkedIn snippets are marked listed. |
+
+Long lists, not repeated here:
+
+- `docs/inbox/05-pipeline-models.md` — which ASL model can sit in which stage.
+- `docs/inbox/06-platform-dump.md` — every tagged Hugging Face model and dataset, the Spaces, and the GitHub hits.
+- `docs/ledgers/` — the JSON those lists were built from.
+- `STUDY.md` — what to open first.
+- `vendor/` — shallow clones on the VM. Not in git.
