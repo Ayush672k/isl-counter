@@ -63,3 +63,4 @@ There is still no speech-to-sign model on Hugging Face. The Space with that name
 - `docs/inbox/03-social.md` — Reddit threads and X posts that name a project.
 - `docs/inbox/04-adjacent.md` — licences, MediaPipe, OpenHands weights, what not to ship.
 - `docs/inbox/05-pipeline-models.md` — every Hugging Face model and Space from the speech/sign search, and which stage of the pipeline it can sit in.
+- `docs/inbox/06-platform-dump.md` — the API dump: every tagged Hugging Face model and dataset, the sign Spaces, and the GitHub repos the search actually returned. Cards were not all opened.

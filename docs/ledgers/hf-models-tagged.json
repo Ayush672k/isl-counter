@@ -1,0 +1,1586 @@
+[
+  {
+    "id": "opencampus/sign-whisper-german",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 21,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Syizuril/bisindo-sign-language",
+    "pipeline": "image-classification",
+    "likes": 1,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "MidnightRunner/aslbeaver",
+    "pipeline": "text-to-image",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "ehekaanldk/kobart2ksl-translation",
+    "pipeline": "text-generation",
+    "likes": 0,
+    "downloads": 20,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "rrrr66254/Glossa-BART",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 24,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "rrrr66254/Glossa-llama",
+    "pipeline": "text-generation",
+    "likes": 2,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "dataset:rrrr66254/ASL_ENG2GLOSS"
+    ]
+  },
+  {
+    "id": "kanglabs/ub-hrpro",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "fingerspelling",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "ademaulana/CNN-ASL-Alphabet-Sign-Recognition",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 17,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Abuzaid01/asl-sign-language-classifier",
+    "pipeline": "image-classification",
+    "likes": 3,
+    "downloads": 46,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "dataset:grassknoted/asl-alphabet"
+    ]
+  },
+  {
+    "id": "rianagario/Yolo-LibrasVision",
+    "pipeline": "object-detection",
+    "likes": 3,
+    "downloads": 17,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "raghuhasan/asl2000-i3d",
+    "pipeline": "video-classification",
+    "likes": 2,
+    "downloads": 8,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "american-sign-language",
+      "wlasl",
+      "dataset:WLASL"
+    ]
+  },
+  {
+    "id": "sharonn18/tgcn-wlasl",
+    "pipeline": null,
+    "likes": 2,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "wlasl",
+      "dataset:wlasl"
+    ]
+  },
+  {
+    "id": "xiaruize/text2sign",
+    "pipeline": "text-to-video",
+    "likes": 3,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "how2sign"
+    ]
+  },
+  {
+    "id": "huzaifanasirrr/realtime-sign-language-translator",
+    "pipeline": "image-classification",
+    "likes": 4,
+    "downloads": 16,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "dataset:grassknoted/asl-alphabet"
+    ]
+  },
+  {
+    "id": "Abs6187/isl-models",
+    "pipeline": "video-classification",
+    "likes": 0,
+    "downloads": 40,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "rohiie/sign-language-translator",
+    "pipeline": "image-classification",
+    "likes": 2,
+    "downloads": 2,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "dataset:grassknoted/asl-alphabet"
+    ]
+  },
+  {
+    "id": "Minhndn191/text2sign",
+    "pipeline": "text-to-video",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "how2sign"
+    ]
+  },
+  {
+    "id": "abdollahhh/asl-sign-language-efficientnet-b0",
+    "pipeline": "image-classification",
+    "likes": 1,
+    "downloads": 314,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "dataset:Marxulia/asl_sign_languages_alphabets_v03"
+    ]
+  },
+  {
+    "id": "manohonsy/asl-mbart-50-lora",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "namratha2412/asl-recognition",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "SharoonArshad/results",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "namratha2412/asl-improved-recognition",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "lamine-f-edu/asl-yolo-rfdetr",
+    "pipeline": "object-detection",
+    "likes": 0,
+    "downloads": 17,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "dataset:david-lee-d0rhs/american-sign-language-letters"
+    ]
+  },
+  {
+    "id": "katyy2000/arabic-sign-language-recognition",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 499,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "24-mohamedyehia/Gloss2Text-V1-Gemma3-270M",
+    "pipeline": "text-generation",
+    "likes": 0,
+    "downloads": 11,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "gloss-to-text",
+      "dataset:24-mohamedyehia/gloss2text-Ar-sft"
+    ]
+  },
+  {
+    "id": "SharoonArshad/asl_transformer_84class_408d",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 15,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "isolated-sign-recognition"
+    ]
+  },
+  {
+    "id": "lilgoose777/hospital-signs-nsl-model",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "mamounyosef/sign-language-bridge",
+    "pipeline": "video-text-to-text",
+    "likes": 2,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-translation",
+      "asl",
+      "american-sign-language",
+      "dataset:how2sign",
+      "dataset:openasl"
+    ]
+  },
+  {
+    "id": "gyann/edge-sign-ksl-mediapipe",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 18,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language-recognition",
+      "sign-language",
+      "edge-sign"
+    ]
+  },
+  {
+    "id": "gyann/edge-sign-ksl-landmark",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 15,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language-recognition",
+      "sign-language",
+      "edge-sign"
+    ]
+  },
+  {
+    "id": "Signvrse/signvrse-momask-rvqvae",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 6,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "manohonsy/how2sign-pose-cslr",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 17,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "continuous-sign-language-recognition",
+      "asl",
+      "how2sign"
+    ]
+  },
+  {
+    "id": "luciayen/afrisign-exp1-casl-baseline",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "african-sign-language",
+      "CASL",
+      "isolated-sign-recognition",
+      "dataset:luciayen/CASL-W60-Landmarks"
+    ]
+  },
+  {
+    "id": "luciayen/afrisign-exp1-ksl-baseline",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "african-sign-language",
+      "isolated-sign-recognition"
+    ]
+  },
+  {
+    "id": "CrocoSign/pjm-models",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "polish-sign-language",
+      "sign-language-translation",
+      "dataset:CrocoSign/pjm-data"
+    ]
+  },
+  {
+    "id": "LionelLow/SignSparK",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-production"
+    ]
+  },
+  {
+    "id": "CristianLazoQuispe/CVPR-SignEval2026-models",
+    "pipeline": "image-classification",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "isolated-sign-language-recognition",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "nocontextdoruk/asl-landmark-mlp",
+    "pipeline": "image-classification",
+    "likes": 1,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Remostart/sign-language",
+    "pipeline": "video-text-to-text",
+    "likes": 0,
+    "downloads": 18,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "tasmulaev/rtmpose-m-distill",
+    "pipeline": "keypoint-detection",
+    "likes": 1,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "yosel321/sibi-classification",
+    "pipeline": "image-classification",
+    "likes": 0,
+    "downloads": 3,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Vecrist/resnet18-handsign-classifier",
+    "pipeline": "image-classification",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "handsign"
+    ]
+  },
+  {
+    "id": "soltkreig/multilingual-SLR-model",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "AmimulBmeIU/asl-alphabet-classifier",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 21,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Unmute1Ai/Signal-Av",
+    "pipeline": "video-classification",
+    "likes": 1,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "signal-av"
+    ]
+  },
+  {
+    "id": "Skunk0/openglasses-fingerspelling-ctc",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 8,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "fingerspelling",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "basmalaazab/asl-fingerspelling-transformer",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 6,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "fingerspelling",
+      "asl"
+    ]
+  },
+  {
+    "id": "shahdelgouhary/asl-fingerspelling-transformer",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 5,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "fingerspelling",
+      "asl"
+    ]
+  },
+  {
+    "id": "hnam25/asl-hg-cnn-baseline",
+    "pipeline": "image-classification",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "hnam25/asl-hg-mobilenetv4-baseline",
+    "pipeline": "image-classification",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "ayzeksalimli/sign-language-to-text",
+    "pipeline": null,
+    "likes": 2,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "hamdanzameer/signavision-cnn",
+    "pipeline": "image-classification",
+    "likes": 0,
+    "downloads": 5,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "kirandevraj/ISL-Fingerspelling",
+    "pipeline": "video-classification",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "fingerspelling",
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "manavdhamecha77/iSign-t5-pose-to-text",
+    "pipeline": "other",
+    "likes": 3,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-translation",
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "Suyash2205/signbridge-t5-base-asl-gloss",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 147,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "gloss",
+      "dataset:achrafothman/aslg_pc12"
+    ]
+  },
+  {
+    "id": "IsharaAI/ishara-soma-v1-preview-weights",
+    "pipeline": "video-text-to-text",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "kenyan-sign-language",
+      "sign-language",
+      "sign-language-translation",
+      "gloss-free"
+    ]
+  },
+  {
+    "id": "maximazzik/easy_sign",
+    "pipeline": "video-classification",
+    "likes": 0,
+    "downloads": 7,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "russian-sign-language"
+    ]
+  },
+  {
+    "id": "425GMM/bart-base-aslg-gloss",
+    "pipeline": "text-generation",
+    "likes": 0,
+    "downloads": 45,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "gloss",
+      "dataset:achrafothman/aslg_pc12"
+    ]
+  },
+  {
+    "id": "425GMM/llama-3.2-3b-qlora-aslg-gloss",
+    "pipeline": "text-generation",
+    "likes": 0,
+    "downloads": 8,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "gloss",
+      "dataset:achrafothman/aslg_pc12"
+    ]
+  },
+  {
+    "id": "DishantDabiTheGreat/ISL-Fingerspelling",
+    "pipeline": "video-classification",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "fingerspelling",
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "LionelLow/SignSparK_BT",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "signspark-bt",
+      "sign-language",
+      "sign-language-production",
+      "dataset:LionelLow/SignSparK_data"
+    ]
+  },
+  {
+    "id": "MarcelGranero/asl2lsc-phonology",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "DF-Team/sli-sentences",
+    "pipeline": "other",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "saudi-sign-language",
+      "continuous-sign-language-recognition"
+    ]
+  },
+  {
+    "id": "preetprasad/auslan-slt-live",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-translation"
+    ]
+  },
+  {
+    "id": "LionelLow/SignSparK_Retrieval",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-production",
+      "text-to-gloss",
+      "dataset:LionelLow/SignSparK_data"
+    ]
+  },
+  {
+    "id": "FatimahEmadEldin/ytasl-mt5-base",
+    "pipeline": "feature-extraction",
+    "likes": 0,
+    "downloads": 16,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-translation",
+      "youtube-asl"
+    ]
+  },
+  {
+    "id": "FatimahEmadEldin/ytasl-t5-v1_1-base",
+    "pipeline": "feature-extraction",
+    "likes": 0,
+    "downloads": 28,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-translation",
+      "youtube-asl"
+    ]
+  },
+  {
+    "id": "FatimahEmadEldin/ytasl-t5-base",
+    "pipeline": "feature-extraction",
+    "likes": 0,
+    "downloads": 27,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-translation",
+      "youtube-asl"
+    ]
+  },
+  {
+    "id": "dYang1/SignBridge-TSL-STGCN",
+    "pipeline": "video-classification",
+    "likes": 1,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-recognition",
+      "taiwanese-sign-language"
+    ]
+  },
+  {
+    "id": "satvik4577/asl-alphabet-tinycnn-int8",
+    "pipeline": "image-classification",
+    "likes": 0,
+    "downloads": 63,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "Npcalvin/sign-bridge-model",
+    "pipeline": "image-classification",
+    "likes": 0,
+    "downloads": 14,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "fingerspelling",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "ehzawad/sign-pipeline-phoenix",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "continuous-sign-language-recognition",
+      "sign-language-translation",
+      "sign-language-production",
+      "german-sign-language"
+    ]
+  },
+  {
+    "id": "LangTech-MT/LSC-Parlament_ca-es",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 24,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-translation",
+      "catalan-sign-language"
+    ]
+  },
+  {
+    "id": "Jucha/RoboFS",
+    "pipeline": "reinforcement-learning",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "fingerspelling"
+    ]
+  },
+  {
+    "id": "keniel123/cadence",
+    "pipeline": "other",
+    "likes": 2,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "e-kitabu/kenyan-sign-language-fingerspelling",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "pose-only CTC fingerspelling recognizer (RecognizerCore)",
+      "sign-language",
+      "fingerspelling",
+      "american-sign-language",
+      "kenyan-sign-language"
+    ]
+  },
+  {
+    "id": "CristianLazoQuispe/wholebodypose-weights",
+    "pipeline": "keypoint-detection",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "saika105/asl-sign-to-english-assets",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "gloss-to-text"
+    ]
+  },
+  {
+    "id": "CodeEliott/lsf-alphabet",
+    "pipeline": "image-classification",
+    "likes": 1,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "french-sign-language",
+      "fingerspelling"
+    ]
+  },
+  {
+    "id": "ishruq/hatekhori-bdsl47",
+    "pipeline": "tabular-classification",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "bangla-sign-language"
+    ]
+  },
+  {
+    "id": "elsobhano/SignSeek",
+    "pipeline": "feature-extraction",
+    "likes": 1,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-recognition",
+      "sign-retrieval"
+    ]
+  },
+  {
+    "id": "marcosremar2/ucast-libras-gloss",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "gloss"
+    ]
+  },
+  {
+    "id": "poy-o/Liaison-1.0-24.8M",
+    "pipeline": "translation",
+    "likes": 1,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "sign-language-recognition",
+      "sign-language-translation",
+      "dataset:mage0001/ASLCitizen-3D",
+      "dataset:bdanko/how2sign-landmarks-front-raw-parquet",
+      "dataset:pedroodb/glosl-how2sign",
+      "dataset:mage0001/How2Sign-PseudoGloss",
+      "dataset:Kibalama/poseformer-sign-language",
+      "dataset:achrafothman/aslg_pc12"
+    ]
+  },
+  {
+    "id": "iamaakar/ministral3-3b-asl-lingo-sft",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 32,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "dataset:iamaakar/asl-lingo-sft-v1"
+    ]
+  },
+  {
+    "id": "iamaakar/qwen3-4b-asl-lingo-sft",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 23,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "dataset:iamaakar/asl-lingo-sft-v1"
+    ]
+  },
+  {
+    "id": "iamaakar/ministral3-3b-asl-lingo-grpo",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 23,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "dataset:iamaakar/asl-lingo-grpo-ministral3-3b-v1"
+    ]
+  },
+  {
+    "id": "iamaakar/qwen3-4b-asl-lingo-grpo",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 17,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "dataset:iamaakar/asl-lingo-grpo-qwen3-4b-v1"
+    ]
+  },
+  {
+    "id": "iamaakar/ministral3-3b-asl-lingo-sft-v2",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 24,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "dataset:iamaakar/asl-lingo-sft-v1"
+    ]
+  },
+  {
+    "id": "iamaakar/qwen3-4b-asl-lingo-grpo-v2",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 23,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "dataset:iamaakar/asl-lingo-grpo-qwen3-4b-v1"
+    ]
+  },
+  {
+    "id": "iamaakar/ministral3-3b-asl-lingo-grpo-v2",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 20,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "dataset:iamaakar/asl-lingo-grpo-ministral3-3b-v1"
+    ]
+  },
+  {
+    "id": "WindyWord/translate-ase-de",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindyWord/translate-ase-en",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindyWord/translate-ase-es",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindyWord/translate-ase-fr",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindyWord/translate-ase-sv",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindyWord/translate-de-ase",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindyWord/translate-es-ase",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindyWord/translate-fr-ase",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindyWord/translate-sv-ase",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindstormLabs/translate-ase-de",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindstormLabs/translate-ase-en",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindstormLabs/translate-ase-es",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindstormLabs/translate-ase-fr",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindstormLabs/translate-ase-sv",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindstormLabs/translate-de-ase",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindstormLabs/translate-es-ase",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindstormLabs/translate-fr-ase",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "WindstormLabs/translate-sv-ase",
+    "pipeline": "translation",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "venmugilrajan/SignLens-Landmark-Model",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language-detection",
+      "indian-sign-language",
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "TicassloThang/asl-fingerspelling-rf",
+    "pipeline": "tabular-classification",
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "sign-language-recognition",
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "RanveerSoni98/mlx-sign-asl",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 21,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "american-sign-language",
+      "fingerspelling"
+    ]
+  },
+  {
+    "id": "ajdanoff/asl-unified-digits-yolo11n-mp",
+    "pipeline": "object-detection",
+    "likes": 0,
+    "downloads": 19,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "ajdanoff/asl-unified-letters-yolo11n-mp",
+    "pipeline": "object-detection",
+    "likes": 0,
+    "downloads": 70,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "asl",
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "rahul2025/isl",
+    "pipeline": "text-classification",
+    "likes": 0,
+    "downloads": 89,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "mahadev-balla/isl-conditional-diffusion-cosine-128",
+    "pipeline": "unconditional-image-generation",
+    "likes": 0,
+    "downloads": 4,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "mahadev-balla/isl-conditional-diffusion-linear-128",
+    "pipeline": "unconditional-image-generation",
+    "likes": 0,
+    "downloads": 8,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "mahadev-balla/isl-conditional-diffusion-cosine-64",
+    "pipeline": "unconditional-image-generation",
+    "likes": 0,
+    "downloads": 10,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "mahadev-balla/isl-unconditional-diffusion-128",
+    "pipeline": "unconditional-image-generation",
+    "likes": 0,
+    "downloads": 2,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "YojitArora/VSRS-V1-Models",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 0,
+    "lastModified": null,
+    "gated": null,
+    "private": false,
+    "tags": [
+      "indian-sign-language",
+      "sign-language-recognition"
+    ]
+  }
+]

@@ -1,0 +1,1745 @@
+[
+  {
+    "id": "SignerX/SignVerse-2M",
+    "pipeline": null,
+    "likes": 15,
+    "downloads": 10686,
+    "lastModified": "2026-08-02T03:43:53.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-generation",
+      "sign-language-recognition"
+    ]
+  },
+  {
+    "id": "Kateht/VOYA_VSL",
+    "pipeline": null,
+    "likes": 5,
+    "downloads": 673,
+    "lastModified": "2025-09-23T02:50:54.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-flores_asl",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 271,
+    "lastModified": "2026-12-11T09:11:15.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "PM-Monte/libras-livre-blend",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 241,
+    "lastModified": "2026-12-11T11:15:44.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "PM-Monte/libras-livre-sinais",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 2036,
+    "lastModified": "2026-12-11T11:15:51.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Voxel51/WLASL",
+    "pipeline": null,
+    "likes": 15,
+    "downloads": 13501,
+    "lastModified": "2024-05-06T15:10:59.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Jonasbj99/SignLanguage_MiniProject",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 1841,
+    "lastModified": "2024-12-07T22:38:37.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "ZechengLi19/CSL-News_pose",
+    "pipeline": null,
+    "likes": 2,
+    "downloads": 1358,
+    "lastModified": "2025-03-14T13:52:24.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "ZechengLi19/CSL-News",
+    "pipeline": null,
+    "likes": 16,
+    "downloads": 4567,
+    "lastModified": "2025-05-07T01:46:14.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "AAILab/KSL-LEX",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 49,
+    "lastModified": "2025-04-13T10:00:15.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "korean-sign-language"
+    ]
+  },
+  {
+    "id": "kanglabs/ub-MOJI",
+    "pipeline": null,
+    "likes": 5,
+    "downloads": 254,
+    "lastModified": "2026-09-13T08:16:57.000Z",
+    "gated": "auto",
+    "private": false,
+    "tags": [
+      "fingerspelling",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "CrocoSign/pjm-data",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 893,
+    "lastModified": "2026-11-20T22:24:48.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "polish-sign-language",
+      "sign-language-translation"
+    ]
+  },
+  {
+    "id": "CrocoSign/pjm-segments",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 280,
+    "lastModified": "2026-11-20T22:24:50.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "polish-sign-language"
+    ]
+  },
+  {
+    "id": "PSewmuthu/How2Sign_Holistic",
+    "pipeline": null,
+    "likes": 4,
+    "downloads": 116,
+    "lastModified": "2025-11-26T07:15:41.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "source_datasets:Duarte_CVPR2021/How2Sign",
+      "sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "kirandevraj/ISL-Fingerspelling",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 1350,
+    "lastModified": "2026-08-12T07:28:07.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "indian-sign-language",
+      "fingerspelling"
+    ]
+  },
+  {
+    "id": "Lakeserl/SignConnect",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 651,
+    "lastModified": "2025-12-12T18:09:15.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "matybohacek/uwb-wild",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 260,
+    "lastModified": "2026-01-07T04:37:04.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "sign/popsign-images",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 1737,
+    "lastModified": "2026-02-04T14:46:03.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "ASL",
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "PishangShedappp/malaysian-sign-language-dataset-v1",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 212,
+    "lastModified": "2026-02-08T01:58:00.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "malaysian-sign-language"
+    ]
+  },
+  {
+    "id": "shakibyzn/phoenix14t-features",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 93,
+    "lastModified": "2026-02-08T19:41:02.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Siruyy/asl-static-landmarks-v1",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 110,
+    "lastModified": "2026-02-16T13:29:51.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Dayeer/WLASL",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 1195,
+    "lastModified": "2026-02-27T19:35:29.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "masifan/CSL-News",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 50,
+    "lastModified": "2026-02-28T04:59:17.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Bakhtyar12/Pakistani-Sign-Language",
+    "pipeline": null,
+    "likes": 3,
+    "downloads": 180,
+    "lastModified": "2026-03-04T15:28:35.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "pakistan-sign-language",
+      "deaf"
+    ]
+  },
+  {
+    "id": "AnnaKlez/STS-Mocap-v1",
+    "pipeline": null,
+    "likes": 2,
+    "downloads": 101,
+    "lastModified": "2026-03-16T10:25:13.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language-capture",
+      "swedish-sign-language",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "LangTech-MT/LSC-Parlament",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 560,
+    "lastModified": "2026-11-02T09:02:34.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign_language_translation",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "lubailu666/CSL-News",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 83,
+    "lastModified": "2026-03-12T14:26:55.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Namonpas/thai-sign-language-tsl51",
+    "pipeline": null,
+    "likes": 2,
+    "downloads": 384,
+    "lastModified": "2026-03-13T04:31:51.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "sodonne6/how2sign-resnet50-mediapipe-30-pose",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 43,
+    "lastModified": "2026-03-31T15:28:49.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "how2sign"
+    ]
+  },
+  {
+    "id": "mohibkhansherwani/DynamicWordLevelPakistanSignLanguageDataset",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 171,
+    "lastModified": "2026-06-29T12:47:38.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Navneeth017/neo_isign_metadata_ref",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 13,
+    "lastModified": "2026-03-30T09:59:56.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "source_datasets:Exploration-Lab/iSign",
+      "sign-language",
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "Alexeus17071/How2Sign_with_features",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 33,
+    "lastModified": "2026-05-03T09:45:56.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "how2sign"
+    ]
+  },
+  {
+    "id": "rzhao/CSL-Clinic",
+    "pipeline": null,
+    "likes": 5,
+    "downloads": 1356,
+    "lastModified": "2026-09-20T11:52:17.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-translation",
+      "sign-language-recognition",
+      "chinese-sign-language",
+      "gloss"
+    ]
+  },
+  {
+    "id": "Titung/nepali-sign-language-video",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 809,
+    "lastModified": "2026-04-20T07:06:09.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "sahilmaniyar888/isl-healthcare-instruction-corpus",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 26,
+    "lastModified": "2026-04-27T09:01:51.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "martinctl/how2sign-asl-clips",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 1164,
+    "lastModified": "2026-05-04T14:51:48.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "how2sign"
+    ]
+  },
+  {
+    "id": "mysigner/MySign",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 5264,
+    "lastModified": "2026-10-20T09:10:24.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "malaysian-sign-language",
+      "gloss"
+    ]
+  },
+  {
+    "id": "keshavshankar/TCASL",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 49,
+    "lastModified": "2026-04-30T22:43:19.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "cauamp/captarlibras",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 2392,
+    "lastModified": "2026-05-07T01:16:31.000Z",
+    "gated": "manual",
+    "private": false,
+    "tags": [
+      "sign-language",
+      "brazilian-sign-language",
+      "deaf"
+    ]
+  },
+  {
+    "id": "eunsol0/SignLanguageTest",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 11,
+    "lastModified": "2026-05-02T13:49:52.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "gloss"
+    ]
+  },
+  {
+    "id": "ericksonrn/captarlibras",
+    "pipeline": null,
+    "likes": 2,
+    "downloads": 3613,
+    "lastModified": "2026-05-06T17:44:43.000Z",
+    "gated": "manual",
+    "private": false,
+    "tags": [
+      "sign-language",
+      "brazilian-sign-language",
+      "deaf"
+    ]
+  },
+  {
+    "id": "prosign-anonymous/prosign",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 94,
+    "lastModified": "2026-07-25T12:28:12.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "SharoonArshad/training_model23_84classes",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 54,
+    "lastModified": "2026-05-13T05:43:47.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "isolated-sign-recognition"
+    ]
+  },
+  {
+    "id": "SharoonArshad/asl_84classes_408d_final",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 41,
+    "lastModified": "2026-05-13T05:53:40.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "isolated-sign-recognition"
+    ]
+  },
+  {
+    "id": "CLERC-DATA/epee",
+    "pipeline": null,
+    "likes": 6,
+    "downloads": 2634,
+    "lastModified": "2026-10-23T06:28:14.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "american-sign-language",
+      "deaf"
+    ]
+  },
+  {
+    "id": "martinctl/how2sign-asl-landmarks",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 436,
+    "lastModified": "2026-05-16T13:44:45.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "how2sign"
+    ]
+  },
+  {
+    "id": "SharoonArshad/asl-citizen-processed-200",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 599,
+    "lastModified": "2026-05-17T19:19:17.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "isolated-sign-recognition",
+      "asl-citizen"
+    ]
+  },
+  {
+    "id": "SharoonArshad/how2sign-processed-common-450",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 25,
+    "lastModified": "2026-05-17T20:47:56.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "how2sign"
+    ]
+  },
+  {
+    "id": "victort93/voxsign-usl-gloss",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 37,
+    "lastModified": "2026-08-20T12:11:40.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "ugandan-sign-language",
+      "gloss",
+      "VoxSign"
+    ]
+  },
+  {
+    "id": "Trotquonalize/ksl-pose-dictionary-poc",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 64,
+    "lastModified": "2026-05-27T09:38:02.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "korean-sign-language",
+      "sign-language-production"
+    ]
+  },
+  {
+    "id": "star092304/ViSignLanguage-Video",
+    "pipeline": null,
+    "likes": 3,
+    "downloads": 371,
+    "lastModified": "2026-05-31T20:07:09.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "vietnamese-sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-gsl",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 9570,
+    "lastModified": "2026-12-11T09:30:07.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-lsat",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 1806,
+    "lastModified": "2026-12-11T09:44:03.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-phoenix14t",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 11036,
+    "lastModified": "2026-12-11T09:23:03.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "gaurannggg7/asl-dictionary",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 2195,
+    "lastModified": "2026-06-06T12:18:07.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "american-sign-language",
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-lsfb",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 186,
+    "lastModified": "2026-12-11T09:15:44.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-how2sign",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 2564,
+    "lastModified": "2026-12-11T11:31:05.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-csl_news",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 1007,
+    "lastModified": "2026-12-11T16:41:54.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-elementary23",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 20585,
+    "lastModified": "2026-12-11T11:00:43.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "juanjodurillo/asl-hg",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 2675,
+    "lastModified": "2026-11-19T07:31:25.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-isharah",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 650,
+    "lastModified": "2026-12-11T09:21:38.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "mouwjone/J-Shuwa",
+    "pipeline": null,
+    "likes": 2,
+    "downloads": 44,
+    "lastModified": "2026-12-02T03:35:01.000Z",
+    "gated": "auto",
+    "private": false,
+    "tags": [
+      "japanese-sign-language",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-corpus_ngt",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 385,
+    "lastModified": "2026-12-11T10:05:14.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "udon-udon/STS-lexicon-contacts",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 18,
+    "lastModified": "2026-06-15T12:39:53.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "swedish-sign-language"
+    ]
+  },
+  {
+    "id": "PhoenixHu/openasl_roi_masks",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 51,
+    "lastModified": "2026-06-15T17:29:43.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "openasl"
+    ]
+  },
+  {
+    "id": "tal1569/unisign-isl",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 1996,
+    "lastModified": "2026-06-18T17:06:02.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "israeli-sign-language"
+    ]
+  },
+  {
+    "id": "naaaaapi/MVSign",
+    "pipeline": null,
+    "likes": 8,
+    "downloads": 2518,
+    "lastModified": "2026-12-01T02:46:58.000Z",
+    "gated": "manual",
+    "private": false,
+    "tags": [
+      "sign-language",
+      "chinese-sign-language"
+    ]
+  },
+  {
+    "id": "namwu/ViSignLanguage-Video",
+    "pipeline": null,
+    "likes": 2,
+    "downloads": 232,
+    "lastModified": "2026-06-22T08:16:56.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "vietnamese-sign-language"
+    ]
+  },
+  {
+    "id": "PhoenixHu/youtube_eval_0616",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 68,
+    "lastModified": "2026-06-23T01:51:07.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "american-sign-language",
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "LionelLow/SignSparK_data",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 420,
+    "lastModified": "2026-09-19T16:00:58.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-production"
+    ]
+  },
+  {
+    "id": "LINGUISTEUNICE/gsl-multimodal-annotation",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 68,
+    "lastModified": "2026-12-05T19:21:48.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "vidit031/isl-isolated-40words",
+    "pipeline": null,
+    "likes": 3,
+    "downloads": 1452,
+    "lastModified": "2026-07-25T10:33:44.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language",
+      "sign-language",
+      "isolated-signs"
+    ]
+  },
+  {
+    "id": "salik2610/ISL-Fingerspelling",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 1342,
+    "lastModified": "2026-07-27T11:12:27.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "indian-sign-language",
+      "fingerspelling"
+    ]
+  },
+  {
+    "id": "hulala/SignQA-2026",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 68,
+    "lastModified": "2026-07-31T07:58:04.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Tri1/Multi-VSL-front-skeleton",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 18276,
+    "lastModified": "2026-08-03T15:14:59.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "vietnamese-sign-language"
+    ]
+  },
+  {
+    "id": "Superinn/CSL-News",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 38,
+    "lastModified": "2026-08-10T11:58:21.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "vidit031/isl-isolated-8words",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 96,
+    "lastModified": "2026-08-11T15:59:35.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language",
+      "sign-language",
+      "isolated-signs"
+    ]
+  },
+  {
+    "id": "WayenVan/ph14t-multilang",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 45,
+    "lastModified": "2026-08-24T16:26:13.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-language-translation",
+      "pseudo-gloss"
+    ]
+  },
+  {
+    "id": "Jeesitaj/isl-isolated-40words",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 257,
+    "lastModified": "2026-08-23T02:31:44.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language",
+      "sign-language",
+      "isolated-signs"
+    ]
+  },
+  {
+    "id": "Angirekula/isl-isolated-40words",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 376,
+    "lastModified": "2026-08-25T05:35:51.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language",
+      "sign-language",
+      "isolated-signs"
+    ]
+  },
+  {
+    "id": "VoxSign/USL-Gloss",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 56,
+    "lastModified": "2026-09-06T11:55:54.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "ugandan-sign-language",
+      "gloss",
+      "voxsign"
+    ]
+  },
+  {
+    "id": "suneetpaul/isl-isolated-40words",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 64,
+    "lastModified": "2026-09-08T17:21:20.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language",
+      "sign-language",
+      "isolated-signs"
+    ]
+  },
+  {
+    "id": "ampixa/nsl-fingerspelling-poses",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 285,
+    "lastModified": "2026-10-01T16:59:23.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "nepali-sign-language",
+      "fingerspelling"
+    ]
+  },
+  {
+    "id": "Vaibhav-2876/isl-isolated-40words",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 1251,
+    "lastModified": "2026-09-21T11:40:11.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language",
+      "sign-language",
+      "isolated-signs"
+    ]
+  },
+  {
+    "id": "WayenVan/how2sign-front-clips",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 490,
+    "lastModified": "2026-09-21T11:56:38.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "vidit031/isl-isolated-30words",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 284,
+    "lastModified": "2026-09-25T13:33:49.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language",
+      "sign-language",
+      "isolated-signs"
+    ]
+  },
+  {
+    "id": "sirlennyjackson/epee",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 263,
+    "lastModified": "2026-10-02T11:55:13.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "american-sign-language",
+      "deaf"
+    ]
+  },
+  {
+    "id": "FatimahEmadEldin/isharati-review-signs",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 20,
+    "lastModified": "2026-10-03T19:35:18.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-swisstxt_weather",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 122,
+    "lastModified": "2026-12-11T08:57:34.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-vrt_news",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 175,
+    "lastModified": "2026-12-11T09:17:05.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-swisstxt_news",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 125,
+    "lastModified": "2026-12-11T09:18:11.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-dailymoth",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 3922,
+    "lastModified": "2026-12-11T12:58:24.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-lse_health",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 195,
+    "lastModified": "2026-12-11T09:21:25.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-isl",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 2655,
+    "lastModified": "2026-12-11T19:35:39.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-lse_meti",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 127,
+    "lastModified": "2026-12-11T09:11:45.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-wmt_slt",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 1329,
+    "lastModified": "2026-12-11T16:08:45.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-cecsl",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 672,
+    "lastModified": "2026-12-11T09:18:29.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-csldaily",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 2655,
+    "lastModified": "2026-12-11T10:04:24.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "mahejabin/epee",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 176,
+    "lastModified": "2026-10-28T16:23:04.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "american-sign-language",
+      "deaf"
+    ]
+  },
+  {
+    "id": "zwischensternen/indonesian-sign-language-sibi-20-classes-keypoints",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 44,
+    "lastModified": "2026-10-30T05:35:09.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "Convora/convora-sign-figures",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 24,
+    "lastModified": "2026-11-03T14:07:14.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "whogodemo/sonmari-ksl-medical",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 210,
+    "lastModified": "2026-11-03T11:18:58.000Z",
+    "gated": "auto",
+    "private": false,
+    "tags": [
+      "sign-language",
+      "korean-sign-language"
+    ]
+  },
+  {
+    "id": "mage0001/How2Sign-MV3D",
+    "pipeline": null,
+    "likes": 2,
+    "downloads": 256,
+    "lastModified": "2026-11-14T16:19:31.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "how2sign"
+    ]
+  },
+  {
+    "id": "mage0001/ASLCitizen-3D",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 357,
+    "lastModified": "2026-11-14T16:19:34.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl-citizen"
+    ]
+  },
+  {
+    "id": "mage0001/How2Sign-PseudoGloss",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 76,
+    "lastModified": "2026-11-14T16:19:58.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "pseudo-gloss"
+    ]
+  },
+  {
+    "id": "mage0001/SGNify-MV",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 78,
+    "lastModified": "2026-11-14T16:20:00.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "OpenCR-lab/Bangla-SGP",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 26,
+    "lastModified": "2026-11-04T21:06:25.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "gloss"
+    ]
+  },
+  {
+    "id": "HenryH101/MoGloss",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 659,
+    "lastModified": "2026-11-20T03:52:46.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "american-sign-language",
+      "sign-language-translation",
+      "isolated-sign-recognition"
+    ]
+  },
+  {
+    "id": "ASL-Live-Video-Translation/how2sign-realigned-mediapipe",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 624,
+    "lastModified": "2026-11-22T14:46:17.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "source_datasets:How2Sign",
+      "sign-language",
+      "asl",
+      "american-sign-language",
+      "how2sign"
+    ]
+  },
+  {
+    "id": "Jucha/RoboFS-Data",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 260,
+    "lastModified": "2026-11-12T12:21:24.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "fingerspelling"
+    ]
+  },
+  {
+    "id": "Haloroute/ViSignLanguage-MediaPipe",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 229,
+    "lastModified": "2026-11-13T22:16:46.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "StudioGaltMocap/sign-language-mocap-archive",
+    "pipeline": null,
+    "likes": 1,
+    "downloads": 753,
+    "lastModified": "2026-12-01T15:49:59.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "american-sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "LKPrajapati/KuSL2023-Dataset",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 42,
+    "lastModified": "2026-11-19T01:12:31.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "kurdish-sign-language"
+    ]
+  },
+  {
+    "id": "Haloroute/SignBible-MediaPipe",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 807,
+    "lastModified": "2026-11-20T13:07:10.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "sign-bibles"
+    ]
+  },
+  {
+    "id": "codepawl/sign-language-mocap-glb",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 610,
+    "lastModified": "2026-11-20T14:24:45.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "american-sign-language",
+      "asl",
+      "fingers"
+    ]
+  },
+  {
+    "id": "Ahmed-Alethary/arabic-sign-language-sigml",
+    "pipeline": null,
+    "likes": 3,
+    "downloads": 326,
+    "lastModified": "2026-11-28T13:16:15.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "arabic-sign-language",
+      "esign"
+    ]
+  },
+  {
+    "id": "dazenta/epee",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 82,
+    "lastModified": "2026-11-23T12:03:21.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "asl",
+      "american-sign-language",
+      "deaf"
+    ]
+  },
+  {
+    "id": "pedroodb/tvp-lsa-text",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 39,
+    "lastModified": "2026-11-25T14:44:49.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "argentinian-sign-language"
+    ]
+  },
+  {
+    "id": "Atifa12/isl-isolated-40words",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 410,
+    "lastModified": "2026-11-28T13:11:30.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language",
+      "sign-language",
+      "isolated-signs"
+    ]
+  },
+  {
+    "id": "rxr1/sign-language-mocap-glb",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 53,
+    "lastModified": "2026-11-28T14:55:20.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language",
+      "american-sign-language",
+      "asl",
+      "fingers"
+    ]
+  },
+  {
+    "id": "qurdcore/How2Sign_Holistic",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 54,
+    "lastModified": "2026-12-01T08:43:43.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "source_datasets:Duarte_CVPR2021/How2Sign",
+      "sign-language",
+      "asl"
+    ]
+  },
+  {
+    "id": "Luci13fer123/isl-isolated-40words",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 127,
+    "lastModified": "2026-12-02T05:55:51.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language",
+      "sign-language",
+      "isolated-signs"
+    ]
+  },
+  {
+    "id": "iamaakar/asl",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 142,
+    "lastModified": "2026-12-10T15:44:55.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language",
+      "how2sign"
+    ]
+  },
+  {
+    "id": "pedroodb/lsa-t-raw",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 90,
+    "lastModified": "2026-12-06T15:19:32.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "nithya81/isl-isolated-40words",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 81,
+    "lastModified": "2026-12-07T09:05:49.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language",
+      "sign-language",
+      "isolated-signs"
+    ]
+  },
+  {
+    "id": "pedroodb/glosl-tvp",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 1325,
+    "lastModified": "2026-12-07T23:26:52.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "sign-language"
+    ]
+  },
+  {
+    "id": "iamaakar/asl-puppet-sft-v3",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 49,
+    "lastModified": "2026-12-07T19:00:04.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "iamaakar/asl-lingo-sft-v1",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 44,
+    "lastModified": "2026-12-10T05:38:48.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "asl",
+      "sign-language"
+    ]
+  },
+  {
+    "id": "ajdanoff/asl-webcam-benchmark-original",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 198,
+    "lastModified": "2026-10-26T08:01:00.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "ajdanoff/asl-webcam-benchmark-augmented",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 492,
+    "lastModified": "2026-10-26T07:55:12.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "american-sign-language"
+    ]
+  },
+  {
+    "id": "Robin186/ISL",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 14,
+    "lastModified": "2026-07-17T09:45:48.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "MathewSVM/isl-avatar-runtime",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 478,
+    "lastModified": "2026-09-21T10:01:46.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language"
+    ]
+  },
+  {
+    "id": "niharika-2510/talk-in-sign-isl-videos",
+    "pipeline": null,
+    "likes": 0,
+    "downloads": 40,
+    "lastModified": "2026-10-09T10:25:36.000Z",
+    "gated": false,
+    "private": false,
+    "tags": [
+      "indian-sign-language"
+    ]
+  }
+]
