@@ -1,9 +1,44 @@
+# third-party study clones and downloaded material
 vendor/
 datasets/
 *.zip
 *.tar
-*.tar.gz
+*.tar.xz
 *.mp4
 *.avi
+*.mov
+*.mkv
+*.webm
+*.wav
+*.flac
+*.m4a
+
+# generated or private working stores
+build/
+runs/
+models/*.pt
+models/*.onnx
+models/*.tflite
+models/*.h5
+models/*.pkl
+models/exports/
+data/raw/
+data/interim/
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/splits/
+data/processed/splits/*
+!data/processed/splits/.gitkeep
+docs/eval/
+private/
+secrets/
+.env
+*.key
+*.pem
+
+# python
 __pycache__/
+*.pyc
 .venv/
+.ipynb_checkpoints/
+.DS_Store

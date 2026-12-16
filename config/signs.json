@@ -1,0 +1,21 @@
+{
+  "schema": "signs.v1",
+  "status": "CANDIDATE LABELS — fluent ISL lead must verify each as one local, visually distinguishable sign; replace multi-sign or ambiguous ones before freeze",
+  "note": "Handles for the recognition labels. Not instructions for how to sign.",
+  "k_target": 12,
+  "labels": [
+    {"id": "YES", "meaning": "yes", "variants": [], "exclusions": []},
+    {"id": "NO", "meaning": "no", "variants": [], "exclusions": []},
+    {"id": "WAIT", "meaning": "wait", "variants": [], "exclusions": []},
+    {"id": "HELP", "meaning": "help / please help", "variants": [], "exclusions": []},
+    {"id": "WHICH", "meaning": "which one / which document", "variants": [], "exclusions": []},
+    {"id": "TOMORROW", "meaning": "tomorrow", "variants": [], "exclusions": []},
+    {"id": "WHY", "meaning": "why", "variants": [], "exclusions": []},
+    {"id": "THANK_YOU", "meaning": "thank you", "variants": [], "exclusions": []},
+    {"id": "HOW_LONG", "meaning": "how long / how much time", "variants": [], "exclusions": []},
+    {"id": "TODAY", "meaning": "today", "variants": [], "exclusions": []},
+    {"id": "WHERE", "meaning": "where", "variants": [], "exclusions": []},
+    {"id": "DOCUMENT", "meaning": "document / paper", "variants": [], "exclusions": []}
+  ],
+  "negatives": ["IDLE (no hands / rest)", "UNKNOWN (unrelated movement or untaught sign)"]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intents.v1",
+  "status": "DRAFT — reviewed by fluent ISL partner before Day 2 gate",
+  "note": "Meanings the clerk asks. Text is not an ISL script; each is filmed as a whole natural performance by a fluent signer.",
+  "intents": [
+    {"id": "NEED_HELP", "text": "Do you need help?", "lang": "en", "aliases": ["do you need help", "need any help", "can i help you", "kuch madad chahiye", "kya aapko madad chahiye"], "clip_id": null, "approval": "pending"},
+    {"id": "HAVE_ID", "text": "Do you have your student ID?", "lang": "en", "aliases": ["do you have your student id", "have your id card", "your id card", "student id hai"], "clip_id": null, "approval": "pending"},
+    {"id": "SHOW_ID", "text": "Please show your student ID.", "lang": "en", "aliases": ["show your student id", "show me your id", "show your id", "id card dikhaiye", "apna id card dikhaiye"], "clip_id": null, "approval": "pending"},
+    {"id": "SHOW_DOCUMENT", "text": "Please show the document.", "lang": "en", "aliases": ["show the document", "show me the document", "please show the document", "document dikhaiye", "kagaz dikhaiye"], "clip_id": null, "approval": "pending"},
+    {"id": "RETURN_TOMORROW", "text": "Please come back tomorrow.", "lang": "en", "aliases": ["come back tomorrow", "return tomorrow", "please come back tomorrow", "kal aaiye", "kal aana"], "clip_id": null, "approval": "pending"},
+    {"id": "WAIT_HERE", "text": "Please wait here.", "lang": "en", "aliases": ["wait here", "please wait here", "please wait", "yahan rukiye", "yahan intezar kijiye"], "clip_id": null, "approval": "pending"}
+  ]
+}
