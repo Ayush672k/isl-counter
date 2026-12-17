@@ -1,0 +1,21 @@
+{
+  "schema": "landmarks.v1",
+  "fps": 10,
+  "window_s": 3.0,
+  "max_frames": 30,
+  "steps": 32,
+  "feature_dim": 96,
+  "missing_value": 0.0,
+  "has_presence_mask": true,
+  "normalize": "pixel_aspect_shoulder_center_median_span",
+  "gap_fill_max_frames": 2,
+  "reject": {
+    "min_usable_frames": 20,
+    "min_shoulder_visible_frac": 0.8,
+    "max_neither_hand_frac": 0.7
+  },
+  "source_frame_max_side": 512,
+  "landmark_sets": ["pose:33", "left_hand:21", "right_hand:21"],
+  "python": "mediapipe HolisticLandmarker (tasks API, RunningMode.IMAGE)",
+  "note": "Frozen 2026-12-17 (Astra verdict): 3 s push-to-sign at 10 Hz, 32 resampled steps, 96-D features (pipeline/features.py); raw 300-D rows kept before feature conversion."
+}
