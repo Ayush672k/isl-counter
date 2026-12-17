@@ -71,7 +71,7 @@ def eval_centroid(Xtr, ytr, Xev, yev):
     cents = np.stack([Xtr[ytr == c].reshape(len(Xtr[ytr == c]), -1).mean(0) for c in classes])
     d = ((Xev.reshape(len(Xev), 1, -1) - cents[None]) ** 2).sum(-1)
     pred = np.array(classes)[d.argmin(1)]
-    return float((pred == yev).mean()), classes
+    return float((pred == yev).mean())
 
 
 def eval_dtw(Xtr, ytr, Xev, yev):

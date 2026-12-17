@@ -1,0 +1,27 @@
+{
+  "centroid": {
+    "dev_top1": 0.459,
+    "hist_top1": 0.2857
+  },
+  "dtw": {
+    "dev_top1": 0.541,
+    "hist_top1": 0.4
+  },
+  "svm": {
+    "dev_top1": 0.5738,
+    "hist_top1": 0.4
+  },
+  "meta": {
+    "n": 250,
+    "words": 27,
+    "rejected": {
+      "no_hands": 155
+    },
+    "split": {
+      "train": 154,
+      "dev": 61,
+      "hist": 35
+    },
+    "features": "96-D x 32 steps, pipeline/features.py"
+  }
+}
