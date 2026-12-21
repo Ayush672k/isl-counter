@@ -51,6 +51,20 @@ class WordTests(unittest.TestCase):
                        input=json.dumps(rows),text=True,check=True)
 
 class AnimationTests(unittest.TestCase):
+    def test_hand_tracks_are_continuous_and_layered(self):
+        from scripts import build_conversation as builder
+        entries=json.loads((DATA/'manifest.json').read_text())['entries']
+        for word, frames in builder.motion(entries).items():
+            visible = [i for i in range(2) if any(row[i] for row in frames)]
+            for row in frames:
+                for i in visible:
+                    self.assertIsNotNone(row[i],word+' arm popped in or out')
+                    self.assertTrue(all(65 <= x <= 355 for x in row[i][0::2]),word)
+                    self.assertTrue(all(154 <= y <= 347 for y in row[i][1::2]),word)
+            for row in frames:
+                for i in visible:
+                    self.assertEqual(sorted(row[2][i]),[1,5,9,13,17])
+
     def test_only_complete_dev_words_are_animated(self):
         from scripts import build_conversation as builder
         entries = json.loads((DATA / 'manifest.json').read_text())['entries']
@@ -60,7 +74,7 @@ class AnimationTests(unittest.TestCase):
         self.assertEqual(builder.motion([e for e in entries if e['split'] != 'dev']), {})
         for word, frames in bundle.items():
             self.assertGreaterEqual(len(frames), 16, word)
-            self.assertTrue(all(any(row) for row in frames))
-            self.assertTrue(all(len(hand)==42 for row in frames for hand in row if hand))
+            self.assertTrue(all(any(row[:2]) for row in frames))
+            self.assertTrue(all(len(hand)==42 for row in frames for hand in row[:2] if hand))
             self.assertNotEqual(frames[2],frames[-3])
-        self.assertTrue(any(all(row) for row in bundle['HELP']))
+        self.assertTrue(all(all(row[:2]) for row in bundle['HELP']))

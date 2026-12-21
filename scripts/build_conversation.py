@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/demo'
 OUT = ROOT / 'build/conversation'
 # Isolated words only. The face & arms in the UI are illustrations, not captured poses.
-CUES = {'HELP':'r168','WAIT':'r167','TOMORROW':'r172','YES':'r163','NO':'r164',
-        'WHERE':'r196','THANK_YOU':'r193','WHICH':'r171','WHY':'r214','TODAY':'r194'}
+CUES = {'HELP':'r168','WAIT':'r185','TOMORROW':'r212','YES':'r162','NO':'r164',
+        'WHERE':'r175','THANK_YOU':'r173','WHICH':'r171','WHY':'r214','TODAY':'r194'}
 
 
 def track(entry):
@@ -16,6 +16,71 @@ def track(entry):
     with np.load(path, allow_pickle=False) as z:
         xyz = z['xyz'].astype(float)
     return xyz
+
+
+def smooth(samples):
+    # Symmetric smoothing preserves the timing of a two-hand contact. Suppress
+    # isolated detector spikes before the 5-frame low-pass, not whole gestures.
+    padded = np.pad(samples, ((2, 2), (0, 0), (0, 0)), mode='edge')
+    windows = np.lib.stride_tricks.sliding_window_view(padded, 5, axis=0)
+    return windows @ (np.array([1, 4, 6, 4, 1]) / 16)
+
+
+def project(xyz, label):
+    valid = xyz.any(axis=(2, 3))
+    valid[:, valid.sum(axis=0)<4] = False  # isolated false second-hand detection
+    slots = [i for i in range(2) if valid[:, i].any()]
+    if not slots:
+        raise ValueError(f'{label}: no hands')
+    # Trim entry/exit frames with missing hands instead of teleporting a wrist.
+    overlap = np.flatnonzero(valid[:, slots].all(axis=1))
+    if len(overlap) < 12:
+        raise ValueError(f'{label}: choose a more complete development take')
+    ticks = np.arange(overlap[0], overlap[-1]+1)
+    rows = [[None, None, [None, None]] for _ in ticks]
+    wrists = xyz[:, :, 0, :2][valid]
+    centre = np.median(wrists, axis=0)
+    scale = np.median(np.linalg.norm((xyz[:,:,9]-xyz[:,:,0])[valid], axis=1))
+    origin = {'THANK_YOU': (181,243), 'HELP': (203,265), 'WHERE': (204,262),
+              'TODAY': (149,246), 'TOMORROW': (134,240), 'WAIT': (135,242)}
+    anchor = origin.get(label, (148,256))
+    for slot in slots:
+        ids = np.flatnonzero(valid[:, slot])
+        if np.max(np.diff(ids)) > 6:
+            raise ValueError(f'{label}: do not bridge long gaps')
+        samples = xyz[ids,slot].reshape(len(ids), -1)
+        hand = np.stack([np.interp(ticks, ids, col) for col in samples.T], axis=1)
+        hand = hand.reshape(-1,21,3)
+        # Reject isolated outlier joints. Preserve sustained movements.
+        middle = np.median([hand[:-2], hand[1:-1], hand[2:]], axis=0)
+        hand[1:-1] = middle + np.clip(hand[1:-1]-middle, -.16*scale, .16*scale)
+        hand = smooth(hand)
+        wrist = hand[:, :1, :2]
+        pos = (wrist-centre)*min(330, 38/scale) + anchor
+        # Use a shared scale for both hands. Bound the entire path with one
+        # translation below; per-frame clipping would deform individual fingers.
+        points = pos + (hand[:,:,:2]-wrist) * [49/scale, 43/scale]
+        # Draw nearer fingers last. Export only the painter's order, not raw z.
+        depth = hand[:,1:,2].reshape(len(ticks),5,4).mean(axis=2)
+        order = list(range(5))
+        for row, frame, z in zip(rows,points,depth):
+            for i in range(1,5):
+                j = i
+                while j and z[order[j]] > z[order[j-1]] + .06*scale:
+                    order[j], order[j-1] = order[j-1], order[j]
+                    j -= 1
+            row[slot] = frame
+            row[2][slot] = [1+4*i for i in order]
+    pts = np.concatenate([row[i] for row in rows for i in slots])
+    box_min, box_max = np.array([65,154]), np.array([355,347])
+    factor = min(1., np.min((box_max-box_min)/np.maximum(1.,np.ptp(pts,axis=0))))
+    # One uniform transform per word keeps fingers clear of the guide’s eyes.
+    pts = (pts-anchor)*factor + anchor
+    translation = np.clip([0,0],box_min-pts.min(axis=0),box_max-pts.max(axis=0))
+    for row in rows:
+        for slot in slots:
+            row[slot] = ((row[slot]-anchor)*factor+anchor+translation).round(1).ravel().tolist()
+    return rows
 
 
 def motion(entries):
@@ -26,29 +91,7 @@ def motion(entries):
             continue
         e = dev[key]
         start, end = e['crop_span']
-        xyz = track(e)[start:end+1]
-        valid = xyz.any(axis=(2,3))
-        xy = xyz[:,:,:,:2]
-        # Re-target the recorded wrists to the chest; preserve relative finger motion.
-        wrists = xy[:,:,0,:][valid]
-        centre = np.median(wrists,axis=0)
-        scale = np.median(np.linalg.norm((xyz[:,:,9]-xyz[:,:,0])[valid],axis=1))
-        origin = [210 if valid.mean(0).min() > .2 else 164, 252]
-        if label in ('WAIT','TODAY','TOMORROW'): origin[1] = 226
-        path = (xy[:,:,:1]-centre) * min(290,33/scale) + origin
-        points = path + (xy-xy[:,:,:1]) * (39/scale)
-        # Fill brief dropouts, not long gaps. Smooth jitter with a triangular kernel.
-        rows = [[None,None] for _ in xyz]
-        for slot in range(2):
-            ids = np.flatnonzero(valid[:,slot])
-            if len(ids)<4: continue
-            pts = points[ids,slot].reshape(len(ids),42)
-            filled = np.stack([np.interp(np.arange(len(rows)),ids,col) for col in pts.T],axis=1)
-            for t,row in enumerate(rows):
-                if np.min(abs(ids-t))>2: continue
-                x = filled[[max(0,t-1),t,min(len(rows)-1,t+1)]]
-                row[slot] = np.rint((x[0]+2*x[1]+x[2])/4).astype(int).tolist()
-        cues[label] = [row for row in rows if any(row)]
+        cues[label] = project(track(e)[start:end+1],label)
     return cues
 
 
