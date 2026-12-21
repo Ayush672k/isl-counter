@@ -52,7 +52,8 @@ export function poseAt(frames,t,previous=null,next=null){
 const paper='#fff9ed',hair='#202f38',shine='#3d4650',skin='#e89a6c',light='#ffb682',edge='#9b5139',shadow='#cc7453',jade='#087465',deep='#09584f',gold='#ffba43';
 function createPortrait(canvas, defaultHands=false){
   const c=canvas.getContext('2d');
-  c.scale(2,2);c.translate(30,0);c.lineJoin='round';c.lineCap='round';
+  // Replace, don't stack. Switching Character/Hands reuses this context.
+  c.setTransform(2,0,0,2,60,0);c.lineJoin='round';c.lineCap='round';
   function path(s,fill,stroke,w=2){const p=new Path2D(s);if(fill){c.fillStyle=fill;c.fill(p)}if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(p)}}
   function oval(x,y,a,b,color,tilt=0){c.beginPath();c.ellipse(x,y,a,b,tilt,0,Math.PI*2);c.fillStyle=color;c.fill()}
   function box(x,y,w,h,r,color){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=color;c.fill()}
@@ -140,14 +141,25 @@ function createPortrait(canvas, defaultHands=false){
     const handsOnly = defaultHands || !!(options && (options.hands || options.handsView || options.view==='hands' || options.mode==='hands'));
     c.clearRect(-30,0,480,380);c.save();
     if(handsOnly){
-      box(-30,0,480,380,0,'#f0f6f2');
-      const shadowY=options?.zoom?300:330;
-      oval(210,shadowY,options?.zoom?80:110,options?.zoom?12:18,'rgba(20,57,51,.18)');
-      if(options?.zoom){
-        box(-30,0,480,380,0,'#103f3d');
-        c.translate(210,190);c.scale(1.5,1.5);c.translate(-210,-259);
-      }
+      // The recorded points sit on the guide's lap. Fit both hands in the
+      // panel instead of leaving them clipped on the bottom edge.
+      box(-30,0,480,380,0,'#f3faf6');
       const pose=poseAt(frames,t,options?.previous,options?.next);
+      const pts=[];
+      for(const slot of [0,1]){
+        const h=pose[slot];
+        for(let i=0;i<h.length;i+=2)pts.push(h[i],h[i+1]);
+      }
+      let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+      for(let i=0;i<pts.length;i+=2){
+        minX=Math.min(minX,pts[i]);maxX=Math.max(maxX,pts[i]);
+        minY=Math.min(minY,pts[i+1]);maxY=Math.max(maxY,pts[i+1]);
+      }
+      const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+      const bw=Math.max(48,maxX-minX),bh=Math.max(48,maxY-minY);
+      const s=Math.min((options?.zoom?360:300)/bw,(options?.zoom?280:240)/bh);
+      oval(210,308,Math.min(150,bw*s*.46),13,'rgba(20,57,51,.16)');
+      c.translate(210,176);c.scale(s,s);c.translate(-cx,-cy);
       for(const slot of [0,1]) hand(pose[slot],pose[2][slot]);
       c.restore();
       return;
