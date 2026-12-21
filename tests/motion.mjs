@@ -39,3 +39,6 @@ function sample(frames,t,options){
 assert.deepEqual(sample(cues.HELP,1),sample(cues.WAIT,0),'draw a shared rest pose');
 assert.notDeepEqual(sample(cues.HELP,.4),sample(cues.HELP,.6));
 assert.notDeepEqual(sample(cues.WAIT,.5),sample(cues.WAIT,.5,{zoom:true}));
+// Enlarging hands should retain a chest backdrop instead of detached sleeves.
+const enlarged=sample(cues.HELP,.5,{zoom:true});
+assert.ok(enlarged.some(s=>s.startsWith('M210 222V390')),'torso seam in close-up');

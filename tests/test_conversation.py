@@ -65,6 +65,18 @@ class AnimationTests(unittest.TestCase):
                 for i in visible:
                     self.assertEqual(sorted(row[2][i]),[1,5,9,13,17])
 
+    def test_supporting_palm_does_not_collapse_under_thumb(self):
+        import numpy as np
+        from scripts import build_conversation as builder
+        entries = json.loads((DATA/'manifest.json').read_text())['entries']
+        frames = builder.motion(entries)['HELP']
+        palm = np.array([row[0] for row in frames]).reshape(-1,21,2)
+        lengths = np.linalg.norm(palm[:,[5,9,13,17]]-palm[:,:1],axis=2).mean(axis=1)
+        self.assertGreater(lengths.min(),.6*np.median(lengths))
+        # At the lift, the supporting hand should stay under the folded fingers.
+        fist = np.array([row[1] for row in frames]).reshape(-1,21,2)
+        self.assertTrue((palm[8:36,9,1] >= fist[8:36,17,1]+8).all())
+
     def test_only_complete_dev_words_are_animated(self):
         from scripts import build_conversation as builder
         entries = json.loads((DATA / 'manifest.json').read_text())['entries']

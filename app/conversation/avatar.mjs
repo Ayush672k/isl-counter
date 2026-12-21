@@ -118,11 +118,15 @@ export function portrait(canvas){
     oval(h[0],h[1],10,10,skin);
     for(const base of order){
       const i=base,w=width*(i===1?1.22:i===17 ? .83 : 1);
-      const s=`M${point(i)} Q${point(i+1)} ${mid(i+1,i+2)} Q${point(i+2)} ${point(i+3)}`;
+      const reach=Math.hypot(h[i*2+6]-h[i*2],h[i*2+7]-h[i*2+1]);
+      // When the tip folds behind the knuckle, project a rounded knuckle
+      // instead of drawing a tight loop with a second fingertip on top.
+      const fold=i===1?0:ease(Math.max(0,Math.min(1,(w*1.7-reach)/w)));
+      const tip=[0,1].map(j=>(1-fold)*h[i*2+6+j]+fold*h[i*2+2+j]);
+      const s=`M${point(i)} Q${point(i+1)} ${mid(i+1,i+2)} Q${point(i+2)} ${tip.join(' ')}`;
       path(s,null,'#80432e',w+2.6);path(s,null,light,w);
-      // Blend the base into the palm; keep the tips visible over a closed fist.
       oval(h[i*2],h[i*2+1],w*.63,w*.63,skin);
-      oval(h[i*2+6],h[i*2+7],w*.32,w*.32,'#ffcf9e');
+      if(fold<1)oval(...tip,w*.32*(1-fold),w*.32*(1-fold),'#ffcf9e');
     }
   }
   function icon(key,t){
@@ -138,6 +142,11 @@ export function portrait(canvas){
     if(options.zoom){
       box(-30,0,480,380,0,'#103f3d');
       c.translate(210,190);c.scale(1.5,1.5);c.translate(-210,-259);
+      // Stay on the guide's shirt, with no partial face or floating arms.
+      path('M82 390Q91 225 132 159L169 124H251L288 159Q329 225 338 390Z',jade);
+      path('M177 125Q190 157 210 161Q230 157 243 125',null,deep,10);
+      path('M210 222V390',null,'#369987',2);
+      for(const y of [248,292,336])oval(211,y,3.5,3.5,'#a9e1cb');
     }else{
       scenery();body();
       c.save();c.translate(210,190);c.rotate(.016*Math.sin(2*Math.PI*t));

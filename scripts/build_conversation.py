@@ -46,6 +46,15 @@ def project(xyz, label):
     anchor = origin.get(label, (148,256))
     for slot in slots:
         ids = np.flatnonzero(valid[:, slot])
+        # After an occlusion the detector can briefly assign the other palm
+        # to this slot. Discard a single reversed hand before gap filling.
+        axis = xyz[ids,slot,9,:2]-xyz[ids,slot,0,:2]
+        axis /= np.maximum(1e-6,np.linalg.norm(axis,axis=1,keepdims=True))
+        def dot(a,b):
+            return (a*b).sum(axis=1)
+        flip = ((dot(axis[:-2],axis[2:]) > .8) &
+                (dot(axis[1:-1],axis[2:]) < -.5) & (dot(axis[1:-1],axis[:-2]) < -.5))
+        ids = np.delete(ids, np.flatnonzero(flip)+1)
         if np.max(np.diff(ids)) > 6:
             raise ValueError(f'{label}: do not bridge long gaps')
         samples = xyz[ids,slot].reshape(len(ids), -1)
@@ -71,6 +80,12 @@ def project(xyz, label):
                     j -= 1
             row[slot] = frame
             row[2][slot] = [1+4*i for i in order]
+    if label == 'HELP':
+        # Palm under fist: use the illustrated stroke widths to separate the
+        # two silhouettes where the 2D projection puts them inside each other.
+        for support, fist, _ in rows:
+            clearance = support[9,1] - fist[17,1]
+            support[:,1] += max(0, 18-clearance)
     pts = np.concatenate([row[i] for row in rows for i in slots])
     box_min, box_max = np.array([65,154]), np.array([355,347])
     factor = min(1., np.min((box_max-box_min)/np.maximum(1.,np.ptp(pts,axis=0))))
