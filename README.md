@@ -1,14 +1,34 @@
-# ISL counter assistant
+# Ishara
 
 Samsung Innovation Campus capstone, **Topic 8 · AI Sign Language Communication Assistant**.
-**Ishara** is the conversation demo at `/`. Type a question or use optional browser
-dictation, see full captions and animated keyword cues, and confirm a reply from the
-camera or keyboard. The four shortcut gestures are **not ISL**. Single-word ISL matching
-is experimental. The frozen offline replay workbench is now at `/lab`. The original
-six filmed phrases and twelve approved signs in the plan are targets, not delivered features.
 
-This is **not** a general ISL translator and not continuous signing recognition. The advisor's
-assessment of what "full live ISL" would take is in `docs/advisor/FULL-ISL.md`.
+Ishara is the campus desk. A student asks in their own words. The question stays on screen, and a 3D guide signs the reply. The student answers on camera or by typing, confirms it, and the conversation stays on this device.
+
+**Live desk:** [open Ishara](https://ip-172-31-10-244.tail37baa4.ts.net:8448/)
+
+## Film
+
+[Ishara — one desk, two ways to be heard](docs/demo/Ishara-capstone.mp4) (55 seconds, 1080p).
+
+![The guide signs the question](docs/demo/signing.jpg)
+
+![The student replies on camera](docs/demo/camera.jpg)
+
+![The desk](docs/demo/desk.png)
+
+Drag the guide to turn it. Tap to pause. Hands moves in on the sign. Reply with camera reads a gesture, then waits for confirmation.
+
+## Run
+
+```bash
+python3 -m app.server      # http://127.0.0.1:8765/
+```
+
+The guide is a WebGL 2 mesh adapted from Microsoft Rocketbox (Female Adult 01, MIT). See `app/conversation/Rocketbox.txt`.
+
+## Project record
+
+The build plan, advisor notes and offline workbench (`/lab`) are below and in `docs/advisor/`.
 
 ## Read in this order
 

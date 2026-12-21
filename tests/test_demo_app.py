@@ -522,7 +522,12 @@ class DemoServerTests(unittest.TestCase):
         self.assertIn(b'<progress id="holdMeter"',body)
         self.assertIn(b'<canvas id="focusHand"',body)
         self.assertIn(b'id="zoom"',body)
-        self.assertIn(b'id="seek" type="range"',body)
+        self.assertNotIn(b'id="seek"',body)
+        self.assertIn(b'<canvas id="portrait"',body)
+        self.assertIn(b'id="signActions"',body)
+        self.assertEqual(self.get('/talk/TOMORROW.is3')[0],404)
+        for name in ['stage.mjs','rig.mjs']:
+            self.assertEqual(self.get('/talk/'+name)[0],200,name)
         self.assertNotIn(b'Replay A',body)
         self.assertNotIn(b'Macro-F1',body)
         policy=headers['content-security-policy']

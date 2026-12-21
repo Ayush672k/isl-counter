@@ -3,11 +3,13 @@ from pathlib import Path
 
 UI = Path(__file__).resolve().parent / 'conversation'
 BUILD = UI.parents[1] / 'build/conversation'
-SOURCE = {'words.mjs','style.css','talk.mjs','camera.mjs','avatar.mjs','phrases.mjs','mark.svg'}
+SOURCE = {'words.mjs','style.css','talk.mjs','camera.mjs','avatar.mjs','phrases.mjs','mark.svg','stage.mjs','Rocketbox.txt','replies.pcm','rig.mjs'}
 RUNTIME = {'motion.json','words.json','dm.woff2','Apache.txt','OFL.txt','gesture_recognizer.task',
            'vision_bundle.mjs','vision_wasm_internal.wasm','vision_wasm_internal.js',
            'vision_wasm_nosimd_internal.wasm','vision_wasm_nosimd_internal.js'}
-MIME = {'mjs':'text/javascript','js':'text/javascript','css':'text/css','svg':'image/svg+xml',
+RUNTIME |= {'guide-v2.mesh','signs-v2.rig'} | {'studio-'+t+'.webp' for t in (
+    'head_color','head_normal','body_color','body_normal','opacity_color')}
+MIME = {'pcm':'application/octet-stream','webp':'image/webp','rig':'application/octet-stream','mesh':'application/octet-stream','mjs':'text/javascript','js':'text/javascript','css':'text/css','svg':'image/svg+xml',
         'woff2':'font/woff2','task':'application/octet-stream','wasm':'application/wasm',
         'json':'application/json','txt':'text/plain'}
 
