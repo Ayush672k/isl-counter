@@ -24,6 +24,8 @@ models/*.pkl
 models/exports/
 data/raw/
 data/interim/
+data/demo/
+*.npz
 data/processed/*
 !data/processed/.gitkeep
 !data/processed/splits/

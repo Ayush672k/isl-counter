@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISL Counter</title>
+  <link rel="stylesheet" href="/demo.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <h1>College document counter · Offline · Recorded hands</h1>
+      <div class="header-row">
+        <span class="badge" id="readyBadge">checking…</span>
+        <span class="meta" id="supportedMeta">Supported: —</span>
+        <span class="meta" id="modeMeta">mode: typed-replay</span>
+      </div>
+      <div class="names" id="namesList"></div>
+    </header>
+
+    <div class="status" id="statusRegion" role="status" aria-live="polite" aria-atomic="true">Ready.</div>
+
+    <main class="main">
+      <!-- Clerk -->
+      <section class="panel" id="clerkPanel" aria-labelledby="clerkTitle">
+        <h2 id="clerkTitle">Clerk</h2>
+        <div class="row">
+          <input id="clerkInput" type="text" maxlength="240" placeholder="Type a clerk question…" aria-label="Clerk question">
+          <button id="sendBtn" type="button">Send</button>
+          <button id="confirmBtn" type="button" disabled>Confirm</button>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="preview" id="preview">No matched wording yet.</div>
+        <div class="tag" id="matchTag"></div>
+        <div class="caption-large" id="studentCaption" aria-live="assertive">—</div>
+        <div class="clip-row">
+          <video id="clipVideo" playsinline muted hidden></video>
+          <div class="clip-status" id="clipStatus">Caption only · no approved video</div>
+        </div>
+      </section>
+
+      <!-- Student -->
+      <section class="panel" id="studentPanel" aria-labelledby="studentTitle">
+        <h2 id="studentTitle">Student</h2>
+        <div class="row">
+          <button id="replayABtn" type="button">Replay A — selected example</button>
+          <button id="pauseBtn" type="button" disabled>Pause</button>
+          <button id="replayBtn" type="button" disabled>Replay</button>
+          <button id="tryAnotherBtn" type="button">Try another dev take</button>
+        </div>
+        <canvas id="handCanvas" width="240" height="240" aria-label="Hand replay canvas"></canvas>
+        <div class="static-frame" id="staticFrame" hidden></div>
+        <div class="gloss" id="glossQuestion">Gloss: —</div>
+        <div class="gloss" id="sourceGloss">Source gloss: —</div>
+        <div class="gloss" id="marginLine">Margin: —</div>
+        <div class="row">
+          <button id="confirmGlossBtn" type="button" disabled>Confirm gloss</button>
+        </div>
+        <div class="takes" id="takesList" hidden>
+          <h3>Dev takes</h3>
+          <div id="takesButtons"></div>
+        </div>
+      </section>
+
+      <!-- Recovery -->
+      <section class="panel" id="recoveryPanel" aria-labelledby="recoveryTitle">
+        <h2 id="recoveryTitle">Recovery</h2>
+        <div class="row">
+          <button id="faultBtn" type="button">Missing hands — fault test</button>
+          <button id="retryBtn" type="button">Retry (open take list)</button>
+          <button id="resetBtn" type="button">Reset</button>
+        </div>
+        <div class="recovery-msg" id="recoveryMsg">—</div>
+      </section>
+
+      <!-- Evidence -->
+      <section class="panel evidence" id="evidencePanel" aria-labelledby="evidenceTitle">
+        <div class="evidence-head">
+          <h2 id="evidenceTitle">Evidence</h2>
+          <button id="expandEvidenceBtn" type="button">Expand</button>
+        </div>
+        <div class="evidence-body" id="evidenceBody">
+          <div class="ev-row"><span>Comparison correct/all</span><span id="evCorrect">not measured</span></div>
+          <div class="ev-row"><span>Abstentions (unsure_n)</span><span id="evUnsure">not measured</span></div>
+          <div class="ev-row"><span>Macro-F1</span><span id="evF1">not measured</span></div>
+          <div class="ev-row"><span>Other-word false accepts</span><span id="evUnknown">not measured</span></div>
+          <div class="ev-row"><span>Train/dev/known n</span><span id="evNs">not measured</span></div>
+          <div class="ev-row"><span>User partitions</span><span id="evUsers">not measured</span></div>
+          <div class="ev-row"><span>Min similarity / min margin (comparison)</span><span id="evThresh">not measured</span></div>
+          <div class="ev-row"><span>p95 ms</span><span id="evP95">not measured</span></div>
+          <div class="ev-row"><span>Build id</span><span id="evBuild">not measured</span></div>
+          <div class="ev-row"><span>Limitations</span><span id="evWarn">not measured</span></div>
+          <div class="ev-row"><span>Source/attribution</span><span id="evSource">ISL500 / historical comparison</span></div>
+          <div class="ev-dev" id="evDev">dev (used to pick thresholds a,b): threshold-fitting split only; not the comparison headline</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/demo.js"></script>
+</body>
+</html>

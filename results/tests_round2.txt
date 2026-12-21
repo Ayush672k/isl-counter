@@ -1,0 +1,21 @@
+test_ask_alias_normalization_and_unmatched (tests.test_demo_app.DemoServerTests.test_ask_alias_normalization_and_unmatched) ... ok
+test_ask_malformed_400_seven_keys (tests.test_demo_app.DemoServerTests.test_ask_malformed_400_seven_keys) ... ok
+test_ask_six_prompts_caption_only (tests.test_demo_app.DemoServerTests.test_ask_six_prompts_caption_only) ... ok
+test_health_ready_contract (tests.test_demo_app.DemoServerTests.test_health_ready_contract) ... ok
+test_reset_not_server_side_and_oversized_body (tests.test_demo_app.DemoServerTests.test_reset_not_server_side_and_oversized_body) ... ok
+test_results_degraded_nulls_not_zero_when_unavailable (tests.test_demo_app.DemoServerTests.test_results_degraded_nulls_not_zero_when_unavailable) ... ok
+test_results_headline_matches_metrics_comparison_only (tests.test_demo_app.DemoServerTests.test_results_headline_matches_metrics_comparison_only) ... ok
+test_sign_503_device_error_when_track_missing (tests.test_demo_app.DemoServerTests.test_sign_503_device_error_when_track_missing) ... ok
+test_sign_fault_no_hands (tests.test_demo_app.DemoServerTests.test_sign_fault_no_hands) ... ok
+test_sign_full_dev_parity_including_unknown (tests.test_demo_app.DemoServerTests.test_sign_full_dev_parity_including_unknown) ... ok
+test_sign_malformed_unknown_and_comparison (tests.test_demo_app.DemoServerTests.test_sign_malformed_unknown_and_comparison) ... ok
+test_sign_replay_parity_10_of_10 (tests.test_demo_app.DemoServerTests.test_sign_replay_parity_10_of_10) ... ok
+test_static_assets_csp_and_no_directory_listing (tests.test_demo_app.DemoServerTests.test_static_assets_csp_and_no_directory_listing) ... ok
+test_take_frames_contract_no_gloss (tests.test_demo_app.DemoServerTests.test_take_frames_contract_no_gloss) ... ok
+test_take_rejects_unknown_comparison_train_fault_and_traversal (tests.test_demo_app.DemoServerTests.test_take_rejects_unknown_comparison_train_fault_and_traversal) ... ok
+test_ui_static_truth (tests.test_demo_app.DemoServerTests.test_ui_static_truth) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.582s
+
+OK

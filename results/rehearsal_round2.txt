@@ -1,0 +1,101 @@
+=== B10 rehearsal round 2 ===
+started_at: 2026-12-21T15:19:04+05:30
+python: 3.14.9  numpy: 2.5.5
+host: 127.0.0.1:8765  cwd: /home/ec2-user/workspace/isl-counter
+command: python3 -m app.server  (pid 3999150)
+ready after 0.176 s
+
+[1] GET /api/health
+{"version": "demo-v1", "ready": true, "mode": "typed-replay", "approved_clips": 0, "prompts": [{"id": "NEED_HELP", "text": "Do you need help?"}, {"id": "HAVE_ID", "text": "Do you have your student ID?"}, {"id": "SHOW_ID", "text": "Please show your student ID."}, {"id": "SHOW_DOCUMENT", "text": "Please show the document."}, {"id": "RETURN_TOMORROW", "text": "Please come back tomorrow."}, {"id": "WAIT_HERE", "text": "Please wait here."}], "supported": ["HELP", "NO", "THANK_YOU", "TODAY", "TOMORROW", "WAIT", "WHERE", "WHICH", "WHY", "YES"], "takes": [{"take_id": "r162", "kind": "dev"}, {"take_id": "r163", "kind": "dev"}, {"take_id": "r164", "kind": "dev"}, {"take_id": "r165", "kind": "dev"}, {"take_id": "r166", "kind": "dev"}, {"take_id": "r167", "kind": "dev"}, {"take_id": "r168", "kind": "dev"}, {"take_id": "r169", "kind": "dev"}, {"take_id": "r170", "kind": "dev"}, {"take_id": "r171", "kind": "dev"}, {"take_id": "r172", "kind": "dev"}, {"take_id": "r173", "kind": "dev"}, {"take_id": "r174", "kind": "dev"}, {"take_id": "r175", "kind": "dev"}, {"take_id": "r176", "kind": "dev"}, {"take_id": "r177", "kind": "dev"}, {"take_id": "r178", "kind": "dev"}, {"take_id": "r179", "kind": "dev"}, {"take_id": "r180", "kind": "dev"}, {"take_id": "r181", "kind": "dev"}, {"take_id": "r182", "kind": "dev"}, {"take_id": "r183", "kind": "dev"}, {"take_id": "r184", "kind": "dev"}, {"take_id": "r185", "kind": "dev"}, {"take_id": "r186", "kind": "dev"}, {"take_id": "r187", "kind": "dev"}, {"take_id": "r188", "kind": "dev"}, {"take_id": "r189", "kind": "dev"}, {"take_id": "r190", "kind": "dev"}, {"take_id": "r191", "kind": "dev"}, {"take_id": "r192", "kind": "dev"}, {"take_id": "r193", "kind": "dev"}, {"take_id": "r194", "kind": "dev"}, {"take_id": "r195", "kind": "dev"}, {"take_id": "r196", "kind": "dev"}, {"take_id": "r197", "kind": "dev"}, {"take_id": "r198", "kind": "dev"}, {"take_id": "r199", "kind": "dev"}, {"take_id": "r200", "kind": "dev"}, {"take_id": "r201", "kind": "dev"}, {"take_id": "r202", "kind": "dev"}, {"take_id": "r203", "kind": "dev"}, {"take_id": "r204", "kind": "dev"}, {"take_id": "r205", "kind": "dev"}, {"take_id": "r206", "kind": "dev"}, {"take_id": "r207", "kind": "dev"}, {"take_id": "r208", "kind": "dev"}, {"take_id": "r209", "kind": "dev"}, {"take_id": "r210", "kind": "dev"}, {"take_id": "r211", "kind": "dev"}, {"take_id": "r212", "kind": "dev"}, {"take_id": "r213", "kind": "dev"}, {"take_id": "r214", "kind": "dev"}, {"take_id": "r215", "kind": "dev"}, {"take_id": "r216", "kind": "dev"}, {"take_id": "r217", "kind": "dev"}, {"take_id": "r218", "kind": "dev"}, {"take_id": "r219", "kind": "dev"}, {"take_id": "r220", "kind": "dev"}, {"take_id": "r221", "kind": "dev"}, {"take_id": "r222", "kind": "dev"}, {"take_id": "r223", "kind": "dev"}, {"take_id": "r224", "kind": "dev"}, {"take_id": "r225", "kind": "dev"}, {"take_id": "fault-no-hands", "kind": "fault"}], "example_id": "r168", "warnings": []}
+PASS health.ready == true
+PASS mode typed-replay, approved_clips 0
+PASS supported K == 10
+PASS takes == 64 dev + fault-no-hands
+PASS example_id == r168
+PASS six clerk prompts
+
+[2] static UI assets
+PASS GET / 200
+PASS CSP default-src self
+GET / status=200 bytes=5074 csp="default-src 'self'; connect-src 'self'; object-src 'none'"
+GET /demo.js status=200 bytes=16905; GET /demo.css status=200 bytes=3653
+PASS UI JS/CSS served
+PASS no external URL / mic / camera API in UI bytes
+
+[3] six clerk prompts (POST /api/ask)
+  turn 1 NEED_HELP: ask='Do you need help?' -> status=200 candidate label=NEED_HELP reason=clip_missing clip_url=None caption='Do you need help?' (0.8 ms)
+PASS ask NEED_HELP candidate
+PASS ask NEED_HELP caption-only, no clip
+  turn 2 HAVE_ID: ask='Do you have your student ID?' -> status=200 candidate label=HAVE_ID reason=clip_missing clip_url=None caption='Do you have your student ID?' (0.7 ms)
+PASS ask HAVE_ID candidate
+PASS ask HAVE_ID caption-only, no clip
+  turn 3 SHOW_ID: ask='Please show your student ID.' -> status=200 candidate label=SHOW_ID reason=clip_missing clip_url=None caption='Please show your student ID.' (0.6 ms)
+PASS ask SHOW_ID candidate
+PASS ask SHOW_ID caption-only, no clip
+  turn 4 SHOW_DOCUMENT: ask='Please show the document.' -> status=200 candidate label=SHOW_DOCUMENT reason=clip_missing clip_url=None caption='Please show the document.' (0.6 ms)
+PASS ask SHOW_DOCUMENT candidate
+PASS ask SHOW_DOCUMENT caption-only, no clip
+  turn 5 RETURN_TOMORROW: ask='Please come back tomorrow.' -> status=200 candidate label=RETURN_TOMORROW reason=clip_missing clip_url=None caption='Please come back tomorrow.' (0.6 ms)
+PASS ask RETURN_TOMORROW candidate
+PASS ask RETURN_TOMORROW caption-only, no clip
+  turn 6 WAIT_HERE: ask='Please wait here.' -> status=200 candidate label=WAIT_HERE reason=clip_missing clip_url=None caption='Please wait here.' (0.6 ms)
+PASS ask WAIT_HERE candidate
+PASS ask WAIT_HERE caption-only, no clip
+
+[4] replay A: GET /api/take/r168 then POST /api/sign r168
+PASS take r168 200, frames+take_id only (no gloss)
+PASS take r168 32 frames, valid slots present
+  GET /api/take/r168 -> 200 32 frames, valid_slots=22, null_slots=42, 20067 bytes (5.2 ms)
+  POST /api/sign r168 -> 200 {"turn_id": 7, "status": "candidate", "label_id": "HELP", "score": 0.24939571990641718, "reason": "ok", "elapsed_ms": 22, "version": "sign-v0", "source_gloss": "Help"} (22.6 ms)
+PASS sign r168 candidate HELP
+PASS sign r168 source_gloss Help
+PASS sign r168 score matches dev_preds.csv
+
+[5] fault take: GET /api/take/fault-no-hands -> 404, POST /api/sign -> Unsure
+  GET /api/take/fault-no-hands -> 404 {'error': 'not found'} (5.3 ms)
+PASS fault take preview 404
+  POST /api/sign fault-no-hands -> 200 {"turn_id": 8, "status": "unsure", "label_id": null, "score": null, "reason": "no_hands", "elapsed_ms": 12, "version": "sign-v0", "source_gloss": null} (13.1 ms)
+PASS fault sign unsure/no_hands
+PASS fault sign null label/score/gloss
+PASS UI clears canvas + static-frame text on missing take preview (B9 fix 1)
+PASS UI clears lastGloss on unsure (never reuses previous gloss)
+PASS UI dev line no longer says "not measured" (B9 fix 2)
+
+[6] typed recovery
+  POST /api/ask "Which document?" -> 200 {"turn_id": 9, "status": "unsure", "label_id": null, "score": null, "reason": "ambiguous_intent", "elapsed_ms": 0, "version": "speech-v0", "caption": null, "clip_url": null} (1.0 ms)
+PASS unmatched typed text unsure/ambiguous_intent (typed-only)
+  POST /api/ask "Please show the document." -> 200 status=candidate label=SHOW_DOCUMENT reason=clip_missing (0.7 ms)
+PASS typed recovery can still pick configured caption
+
+[7] evidence: GET /api/results vs results/metrics.json + data/demo/results.json
+  GET /api/results -> 200 {"version": "demo-v1", "build_id": "8b60b6b6d174a4d5bff4f85a94aaca2c8de93958d053a3faad49f11e08bf6583", "source": "ISL500", "split": "comparison (sealed; scored once after freeze)", "supported": ["HELP", "NO", "THANK_YOU", "TODAY", "TOMORROW", "WAIT", "WHERE", "WHICH", "WHY", "YES"], "train_n": 161, "dev_n": 64, "known_n": 58, "correct": 2, "unsure_n": 56, "macro_f1": 0.05, "unknown_n": 11, "unknown_accepted": 0, "idle_n": null, "margin_min": 0.20708586605560553, "similarity_min": 0.6125559978509675, "p95_ms": 6.927356822416186, "warnings": ["comparison scored once after freeze", "VM timing != laptop target; p95 is local replay only", "User007/YES has no usable training track; YES supported by 8 users"]} (4.3 ms)
+PASS results 200
+PASS results.build_id == '8b60b6b6d174a4d5bff4f85a94aaca2c8de93958d053a3faad49f11e08bf6583'
+PASS results.train_n == 161
+PASS results.dev_n == 64
+PASS results.known_n == 58
+PASS results.correct == 2
+PASS results.unsure_n == 56
+PASS results.macro_f1 == 0.05
+PASS results.unknown_n == 11
+PASS results.unknown_accepted == 0
+PASS results.idle_n == None
+PASS results.margin_min == 0.20708586605560553
+PASS results.similarity_min == 0.6125559978509675
+PASS results.p95_ms == 6.927356822416186
+PASS results.split labels comparison
+PASS no dev/train numbers in /api/results
+  evidence strip mapping: correct/all=2/58; abstentions=56; macro-F1=0.05; unknown accepted=0/11; p95_ms=6.927356822416186; idle_n=None
+PASS evidence headline 2/58
+
+[8] reset behavior
+  POST /api/reset -> 404 {'error': 'not found'}; GET /api/reset -> 404 {'error': 'not found'}
+PASS no server-side reset endpoint (404)
+PASS server state unchanged across reset (stateless)
+PASS reset clears last gloss + gloss line
+PASS reset makes no API call
+  reset handler (served demo.js): clears inputs, caption, canvas, lastGloss; no API call; /api/reset 404
+PASS server process still alive at end of rehearsal
+
+finished_at: 2026-12-21T15:19:05+05:30
+ALL CHECKS PASSED (round 2)

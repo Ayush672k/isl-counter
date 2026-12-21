@@ -1,0 +1,436 @@
+{
+  "build_id": "8b60b6b6d174a4d5bff4f85a94aaca2c8de93958d053a3faad49f11e08bf6583",
+  "actual_K": 10,
+  "supported": [
+    "HELP",
+    "NO",
+    "THANK_YOU",
+    "TODAY",
+    "TOMORROW",
+    "WAIT",
+    "WHERE",
+    "WHICH",
+    "WHY",
+    "YES"
+  ],
+  "per_class_support": {
+    "HELP": {
+      "distinct_users": 9,
+      "train_vectors": 17,
+      "supported": true
+    },
+    "NO": {
+      "distinct_users": 9,
+      "train_vectors": 16,
+      "supported": true
+    },
+    "THANK_YOU": {
+      "distinct_users": 8,
+      "train_vectors": 15,
+      "supported": true
+    },
+    "TODAY": {
+      "distinct_users": 9,
+      "train_vectors": 16,
+      "supported": true
+    },
+    "TOMORROW": {
+      "distinct_users": 8,
+      "train_vectors": 15,
+      "supported": true
+    },
+    "WAIT": {
+      "distinct_users": 9,
+      "train_vectors": 17,
+      "supported": true
+    },
+    "WHERE": {
+      "distinct_users": 8,
+      "train_vectors": 16,
+      "supported": true
+    },
+    "WHICH": {
+      "distinct_users": 9,
+      "train_vectors": 18,
+      "supported": true
+    },
+    "WHY": {
+      "distinct_users": 9,
+      "train_vectors": 15,
+      "supported": true
+    },
+    "YES": {
+      "distinct_users": 8,
+      "train_vectors": 16,
+      "supported": true
+    }
+  },
+  "train_n": 161,
+  "dev_n": 64,
+  "comparison": {
+    "known_n": 58,
+    "correct": 2,
+    "accuracy": 0.034482758620689655,
+    "unsure_n": 56,
+    "reject_rate": 0.9655172413793104,
+    "macro_f1": 0.05,
+    "per_label": {
+      "HELP": {
+        "n": 6,
+        "f1": 0.5,
+        "tp": 2,
+        "fp": 0,
+        "fn": 4
+      },
+      "NO": {
+        "n": 5,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5
+      },
+      "THANK_YOU": {
+        "n": 6,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6
+      },
+      "TODAY": {
+        "n": 6,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6
+      },
+      "TOMORROW": {
+        "n": 6,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6
+      },
+      "WAIT": {
+        "n": 6,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6
+      },
+      "WHERE": {
+        "n": 6,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6
+      },
+      "WHICH": {
+        "n": 6,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6
+      },
+      "WHY": {
+        "n": 5,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5
+      },
+      "YES": {
+        "n": 6,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6
+      }
+    },
+    "unknown_n": 11,
+    "unknown_accepted": 0,
+    "unknown_accepted_rate": 0.0,
+    "idle_n": null,
+    "margin_min": 0.20708586605560553,
+    "similarity_min": 0.6125559978509675
+  },
+  "dev": {
+    "note": "used to pick thresholds a,b",
+    "label": "used to pick thresholds a,b",
+    "known_n": 52,
+    "correct": 8,
+    "unsure_n": 44,
+    "macro_f1": 0.2107,
+    "unknown_n": 12,
+    "unknown_accepted": 0,
+    "thresholds": {
+      "a": 0.5,
+      "b": 0.2
+    }
+  },
+  "thresholds": {
+    "a": 0.5,
+    "b": 0.2
+  },
+  "grid": [
+    {
+      "a": 0,
+      "b": 0,
+      "macro_f1": 0.893,
+      "correct": 47,
+      "unknown_accepted": 12
+    },
+    {
+      "a": 0,
+      "b": 0.025,
+      "macro_f1": 0.8258,
+      "correct": 39,
+      "unknown_accepted": 6
+    },
+    {
+      "a": 0,
+      "b": 0.05,
+      "macro_f1": 0.691,
+      "correct": 30,
+      "unknown_accepted": 3
+    },
+    {
+      "a": 0,
+      "b": 0.1,
+      "macro_f1": 0.3242,
+      "correct": 15,
+      "unknown_accepted": 2
+    },
+    {
+      "a": 0,
+      "b": 0.2,
+      "macro_f1": 0.2107,
+      "correct": 8,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 0,
+      "b": 2.1,
+      "macro_f1": 0.0,
+      "correct": 0,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 0.25,
+      "b": 0,
+      "macro_f1": 0.893,
+      "correct": 47,
+      "unknown_accepted": 12
+    },
+    {
+      "a": 0.25,
+      "b": 0.025,
+      "macro_f1": 0.8258,
+      "correct": 39,
+      "unknown_accepted": 6
+    },
+    {
+      "a": 0.25,
+      "b": 0.05,
+      "macro_f1": 0.691,
+      "correct": 30,
+      "unknown_accepted": 3
+    },
+    {
+      "a": 0.25,
+      "b": 0.1,
+      "macro_f1": 0.3242,
+      "correct": 15,
+      "unknown_accepted": 2
+    },
+    {
+      "a": 0.25,
+      "b": 0.2,
+      "macro_f1": 0.2107,
+      "correct": 8,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 0.25,
+      "b": 2.1,
+      "macro_f1": 0.0,
+      "correct": 0,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 0.5,
+      "b": 0,
+      "macro_f1": 0.893,
+      "correct": 47,
+      "unknown_accepted": 12
+    },
+    {
+      "a": 0.5,
+      "b": 0.025,
+      "macro_f1": 0.8258,
+      "correct": 39,
+      "unknown_accepted": 6
+    },
+    {
+      "a": 0.5,
+      "b": 0.05,
+      "macro_f1": 0.691,
+      "correct": 30,
+      "unknown_accepted": 3
+    },
+    {
+      "a": 0.5,
+      "b": 0.1,
+      "macro_f1": 0.3242,
+      "correct": 15,
+      "unknown_accepted": 2
+    },
+    {
+      "a": 0.5,
+      "b": 0.2,
+      "macro_f1": 0.2107,
+      "correct": 8,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 0.5,
+      "b": 2.1,
+      "macro_f1": 0.0,
+      "correct": 0,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 0.75,
+      "b": 0,
+      "macro_f1": 0.8575,
+      "correct": 40,
+      "unknown_accepted": 8
+    },
+    {
+      "a": 0.75,
+      "b": 0.025,
+      "macro_f1": 0.7775,
+      "correct": 33,
+      "unknown_accepted": 4
+    },
+    {
+      "a": 0.75,
+      "b": 0.05,
+      "macro_f1": 0.6465,
+      "correct": 26,
+      "unknown_accepted": 2
+    },
+    {
+      "a": 0.75,
+      "b": 0.1,
+      "macro_f1": 0.2889,
+      "correct": 12,
+      "unknown_accepted": 2
+    },
+    {
+      "a": 0.75,
+      "b": 0.2,
+      "macro_f1": 0.1929,
+      "correct": 7,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 0.75,
+      "b": 2.1,
+      "macro_f1": 0.0,
+      "correct": 0,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "macro_f1": 0.0,
+      "correct": 0,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 1,
+      "b": 0.025,
+      "macro_f1": 0.0,
+      "correct": 0,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 1,
+      "b": 0.05,
+      "macro_f1": 0.0,
+      "correct": 0,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 1,
+      "b": 0.1,
+      "macro_f1": 0.0,
+      "correct": 0,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 1,
+      "b": 0.2,
+      "macro_f1": 0.0,
+      "correct": 0,
+      "unknown_accepted": 0
+    },
+    {
+      "a": 1,
+      "b": 2.1,
+      "macro_f1": 0.0,
+      "correct": 0,
+      "unknown_accepted": 0
+    }
+  ],
+  "confusion_matrix": {
+    "YES": {
+      "unsure": 6
+    },
+    "NO": {
+      "unsure": 5
+    },
+    "WAIT": {
+      "unsure": 6
+    },
+    "HELP": {
+      "HELP": 2,
+      "unsure": 4
+    },
+    "WHICH": {
+      "unsure": 6
+    },
+    "TOMORROW": {
+      "unsure": 6
+    },
+    "WHY": {
+      "unsure": 5
+    },
+    "THANK_YOU": {
+      "unsure": 6
+    },
+    "TODAY": {
+      "unsure": 6
+    },
+    "WHERE": {
+      "unsure": 6
+    }
+  },
+  "split_definitions": {
+    "train": "users 001-009",
+    "dev": "users 010-012",
+    "comparison": "users 013-015 (sealed; scored once after freeze)"
+  },
+  "p95_ms": 6.927356822416186,
+  "p95_note": "nearest-rank over 30 timed local replay decisions cycling dev IDs, disk load through decision (exclude animation); VM timing != laptop target",
+  "warnings": [
+    "comparison scored once after freeze",
+    "VM timing != laptop target; p95 is local replay only",
+    "User007/YES has no usable training track; YES supported by 8 users"
+  ],
+  "missing_counts": {
+    "train": 0,
+    "dev": 0,
+    "comparison": 0
+  }
+}

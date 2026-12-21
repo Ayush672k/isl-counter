@@ -25,7 +25,7 @@ assessment of what "full live ISL" would take is in `docs/advisor/FULL-ISL.md`.
 |---|---|---|
 | `config/` | Frozen contract: `intents.json` (6 clerk messages), `signs.json` (12 recognition labels), `contract.md` (adapter JSON) | yes |
 | `pipeline/` | Shared code: `splits.py` (manifest rules + Gate C checks), `metrics.py` (macro-F1 + reject rates), `extract.py` (landmark contract) | yes |
-| `app/` | The single laptop application (speech → playback; webcam → gloss), plus `app/assets/` for cleared clips | yes |
+| `app/` | Offline demo app: typed/branching caption matcher + recorded-hand replay (`app/server.py`, `app/replay.py`, `app/ui/`), plus `app/assets/` for cleared clips | yes |
 | `scripts/` | Capture, annotation and build drivers | yes |
 | `tests/` | Stdlib smoke tests of the scaffold | yes |
 | `data/raw/` | Private takes and consent records — never committed | ignored |
@@ -40,17 +40,21 @@ assessment of what "full live ISL" would take is in `docs/advisor/FULL-ISL.md`.
 
 ## Environment (start here)
 
-```bash
-# python deps — venv is ignored; pin exact versions in requirements.txt once chosen
-python3 -m pip install -r requirements.txt   # mediapipe, opencv-python, numpy, pillow, local Whisper (CPU)
+The 21 Dec 2026 offline demo runs on the host `python3` (3.14.9) with NumPy 2.5.5 — **no `pip
+install`**, no network, no camera/mic. From the repo root:
 
-# check what the laptop has before promising anything
-python3 -c "import cv2, numpy, mediapipe; print(cv2.__version__, mediapipe.__version__)"
+```bash
+python3 -m app.server      # http://127.0.0.1:8765/
+python3 -m unittest tests.test_demo_app -v
 ```
 
-`requirements.txt` is minimal and CPU-only: `numpy`, `opencv-python`, `pillow`, `mediapipe`,
-`openai-whisper` (or `faster-whisper`). Nothing at runtime calls the network; Whisper runs a
-local model file shipped in the offline bundle.
+See `docs/demo/DESIGN.md` for the demo specification and `RUNBOOK.md` for the 2-minute script,
+interpreter note and offline checks.
+
+Historical scaffold note (not the demo runtime): earlier planning assumed
+`python3 -m pip install -r requirements.txt` for MediaPipe, OpenCV, Pillow and local Whisper, and a
+live-camera check (`import cv2, mediapipe`). Those packages are **not** installed or needed for the
+offline demo; do not install them to run it, and there is no live camera or microphone path.
 
 ## First-day checklist (from PLAN.md Day 1)
 
@@ -76,7 +80,9 @@ local model file shipped in the offline bundle.
 ## Commands
 
 ```bash
-python3 tests/test_scaffold.py          # run smoke tests (stdlib only)
+python3 -m app.server                   # offline demo server → http://127.0.0.1:8765/
+python3 -m unittest tests.test_demo_app -v   # demo contract/integration tests (stdlib, offline)
+python3 tests/test_scaffold.py          # run scaffold smoke tests (stdlib only)
 python3 pipeline/splits.py              # validate data/processed/manifest.csv + Gate C counts
 python3 pipeline/extract.py             # dump the landmark extractor shape contract
 python3 pipeline/metrics.py preds.csv   # macro-F1 + IDLE/UNKNOWN reject rates from predictions

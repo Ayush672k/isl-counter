@@ -9,8 +9,17 @@ Both adapters return one JSON object per completed turn; the UI ignores stale `t
 ```
 
 - Only `status == "candidate"` carries a `label_id`. `score` may be null.
-- Sign path: 3 s window → MediaPipe landmarks → small temporal model → one gloss or `unsure`.
-- Speech path: microphone → local Whisper → approved alias table → one intent or `unsure`.
+- Speech path (offline demo): typed text or example chips → casefold/punctuation normalization →
+  exact whole-string match on `text`/`aliases` across distinct intent IDs → one intent or `unsure`
+  (`ambiguous_intent`). Missing approved clips yield caption-only with `clip_url: null`,
+  `reason: "clip_missing"`. No microphone or Whisper is used in the demo; see `docs/demo/DESIGN.md`
+  and `RUNBOOK.md`.
+- Sign path (offline demo): opaque dev `take_id` → local NPZ → hands-v1 features (32×132) →
+  centroid decision → one gloss (`candidate`) or `unsure` (`no_hands`, `short_capture`,
+  `low_confidence`, `device_error`). No MediaPipe, webcam or live 3-second window; `source_gloss`
+  appears only in the sign response after the decision, never in `/api/take`.
 - Never retain the previous result after a failure or a new turn.
 - No network calls from the app. No lab API pages as a backend.
 - `config/intents.json` = clerk's six messages; `config/signs.json` = student's K labels.
+- Full wire contract (`/api/ask`, `/api/sign`, `/api/health`, `/api/take`, `/api/results`):
+  `docs/demo/DESIGN.md`; operational script: `RUNBOOK.md`.

@@ -1,0 +1,238 @@
+{
+  "round": "2",
+  "steps": [
+    {
+      "check": "health.ready == true",
+      "ok": true
+    },
+    {
+      "check": "mode typed-replay, approved_clips 0",
+      "ok": true
+    },
+    {
+      "check": "supported K == 10",
+      "ok": true
+    },
+    {
+      "check": "takes == 64 dev + fault-no-hands",
+      "ok": true
+    },
+    {
+      "check": "example_id == r168",
+      "ok": true
+    },
+    {
+      "check": "six clerk prompts",
+      "ok": true
+    },
+    {
+      "check": "GET / 200",
+      "ok": true
+    },
+    {
+      "check": "CSP default-src self",
+      "ok": true
+    },
+    {
+      "check": "UI JS/CSS served",
+      "ok": true
+    },
+    {
+      "check": "no external URL / mic / camera API in UI bytes",
+      "ok": true
+    },
+    {
+      "check": "ask NEED_HELP candidate",
+      "ok": true
+    },
+    {
+      "check": "ask NEED_HELP caption-only, no clip",
+      "ok": true
+    },
+    {
+      "check": "ask HAVE_ID candidate",
+      "ok": true
+    },
+    {
+      "check": "ask HAVE_ID caption-only, no clip",
+      "ok": true
+    },
+    {
+      "check": "ask SHOW_ID candidate",
+      "ok": true
+    },
+    {
+      "check": "ask SHOW_ID caption-only, no clip",
+      "ok": true
+    },
+    {
+      "check": "ask SHOW_DOCUMENT candidate",
+      "ok": true
+    },
+    {
+      "check": "ask SHOW_DOCUMENT caption-only, no clip",
+      "ok": true
+    },
+    {
+      "check": "ask RETURN_TOMORROW candidate",
+      "ok": true
+    },
+    {
+      "check": "ask RETURN_TOMORROW caption-only, no clip",
+      "ok": true
+    },
+    {
+      "check": "ask WAIT_HERE candidate",
+      "ok": true
+    },
+    {
+      "check": "ask WAIT_HERE caption-only, no clip",
+      "ok": true
+    },
+    {
+      "check": "take r168 200, frames+take_id only (no gloss)",
+      "ok": true
+    },
+    {
+      "check": "take r168 32 frames, valid slots present",
+      "ok": true
+    },
+    {
+      "check": "sign r168 candidate HELP",
+      "ok": true
+    },
+    {
+      "check": "sign r168 source_gloss Help",
+      "ok": true
+    },
+    {
+      "check": "sign r168 score matches dev_preds.csv",
+      "ok": true
+    },
+    {
+      "check": "fault take preview 404",
+      "ok": true
+    },
+    {
+      "check": "fault sign unsure/no_hands",
+      "ok": true
+    },
+    {
+      "check": "fault sign null label/score/gloss",
+      "ok": true
+    },
+    {
+      "check": "UI clears canvas + static-frame text on missing take preview (B9 fix 1)",
+      "ok": true
+    },
+    {
+      "check": "UI clears lastGloss on unsure (never reuses previous gloss)",
+      "ok": true
+    },
+    {
+      "check": "UI dev line no longer says \"not measured\" (B9 fix 2)",
+      "ok": true
+    },
+    {
+      "check": "unmatched typed text unsure/ambiguous_intent (typed-only)",
+      "ok": true
+    },
+    {
+      "check": "typed recovery can still pick configured caption",
+      "ok": true
+    },
+    {
+      "check": "results 200",
+      "ok": true
+    },
+    {
+      "check": "results.build_id == '8b60b6b6d174a4d5bff4f85a94aaca2c8de93958d053a3faad49f11e08bf6583'",
+      "ok": true
+    },
+    {
+      "check": "results.train_n == 161",
+      "ok": true
+    },
+    {
+      "check": "results.dev_n == 64",
+      "ok": true
+    },
+    {
+      "check": "results.known_n == 58",
+      "ok": true
+    },
+    {
+      "check": "results.correct == 2",
+      "ok": true
+    },
+    {
+      "check": "results.unsure_n == 56",
+      "ok": true
+    },
+    {
+      "check": "results.macro_f1 == 0.05",
+      "ok": true
+    },
+    {
+      "check": "results.unknown_n == 11",
+      "ok": true
+    },
+    {
+      "check": "results.unknown_accepted == 0",
+      "ok": true
+    },
+    {
+      "check": "results.idle_n == None",
+      "ok": true
+    },
+    {
+      "check": "results.margin_min == 0.20708586605560553",
+      "ok": true
+    },
+    {
+      "check": "results.similarity_min == 0.6125559978509675",
+      "ok": true
+    },
+    {
+      "check": "results.p95_ms == 6.927356822416186",
+      "ok": true
+    },
+    {
+      "check": "results.split labels comparison",
+      "ok": true
+    },
+    {
+      "check": "no dev/train numbers in /api/results",
+      "ok": true
+    },
+    {
+      "check": "evidence headline 2/58",
+      "ok": true
+    },
+    {
+      "check": "no server-side reset endpoint (404)",
+      "ok": true
+    },
+    {
+      "check": "server state unchanged across reset (stateless)",
+      "ok": true
+    },
+    {
+      "check": "reset clears last gloss + gloss line",
+      "ok": true
+    },
+    {
+      "check": "reset makes no API call",
+      "ok": true
+    },
+    {
+      "check": "server process still alive at end of rehearsal",
+      "ok": true
+    }
+  ],
+  "startup_s": 0.176,
+  "started_at": "2026-12-21T15:19:05+05:30",
+  "finished_at": "2026-12-21T15:19:05+05:30",
+  "ok": true,
+  "total_s": 0.255
+}
