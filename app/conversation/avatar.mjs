@@ -50,7 +50,7 @@ export function poseAt(frames,t,previous=null,next=null){
 
 // Original flat illustration. Only the 21 points of each hand are motion data.
 const paper='#fff9ed',hair='#202f38',shine='#3d4650',skin='#e89a6c',light='#ffb682',edge='#9b5139',shadow='#cc7453',jade='#087465',deep='#09584f',gold='#ffba43';
-export function portrait(canvas){
+function createPortrait(canvas, defaultHands=false){
   const c=canvas.getContext('2d');
   c.scale(2,2);c.translate(30,0);c.lineJoin='round';c.lineCap='round';
   function path(s,fill,stroke,w=2){const p=new Path2D(s);if(fill){c.fillStyle=fill;c.fill(p)}if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(p)}}
@@ -137,7 +137,21 @@ export function portrait(canvas){
     sparkle(97,-54,1,paper);c.restore();
   }
   return function render(frames,t=.5,illustration=null,blink=false,options={}){
+    const handsOnly = defaultHands || !!(options && (options.hands || options.handsView || options.view==='hands' || options.mode==='hands'));
     c.clearRect(-30,0,480,380);c.save();
+    if(handsOnly){
+      box(-30,0,480,380,0,'#f0f6f2');
+      const shadowY=options?.zoom?300:330;
+      oval(210,shadowY,options?.zoom?80:110,options?.zoom?12:18,'rgba(20,57,51,.18)');
+      if(options?.zoom){
+        box(-30,0,480,380,0,'#103f3d');
+        c.translate(210,190);c.scale(1.5,1.5);c.translate(-210,-259);
+      }
+      const pose=poseAt(frames,t,options?.previous,options?.next);
+      for(const slot of [0,1]) hand(pose[slot],pose[2][slot]);
+      c.restore();
+      return;
+    }
     const hands=poseAt(frames,t,options.previous,options.next);
     if(options.zoom){
       box(-30,0,480,380,0,'#103f3d');
@@ -158,3 +172,11 @@ export function portrait(canvas){
     c.restore();
   };
 }
+
+export function portrait(canvas, defaults={}) {
+  return createPortrait(canvas, !!(defaults && (defaults.hands || defaults.handsView || defaults.view === "hands" || defaults.mode === "hands")));
+}
+export function hands(canvas, defaults={}) { return createPortrait(canvas, true); }
+export const handView = hands;
+export const drawHands = hands;
+export const renderHands = hands;

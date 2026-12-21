@@ -9,6 +9,7 @@ header,footer,.sheetHead{justify-content:space-between}header{padding:clamp(20px
 #stage{background:var(--mint);border-radius:32px;display:grid;grid-template-columns:48% 52%;position:relative;overflow:hidden;isolation:isolate;min-height:clamp(326px,45vh,444px)}
 .art{position:relative;display:grid;align-items:end;justify-items:center;min-height:100%}.art:before{content:'';position:absolute;width:89%;aspect-ratio:1;bottom:-20%;border-radius:50%;background:#b8e8d8;z-index:-1}
 canvas{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;bottom:0}.byline,#timeline{display:flex;align-items:center;gap:12px}.byline{flex-wrap:wrap;gap:6px 12px}
+.viewSwitch{position:absolute;top:14px;left:12px;z-index:2;max-width:calc(100% - 24px)}
 #zoom{position:absolute;top:14px;right:12px;border-radius:24px;font-size:.85rem;background:#ffffffeb;color:var(--green);min-height:40px;gap:6px}
 #zoom[aria-pressed=true] .plus{display:none}.art.closeup{background:#103f3d}.art.closeup:before{display:none}
 #timeline{width:min(100%,360px);margin-top:10px;font-size:.8rem;color:var(--muted);font-weight:700}

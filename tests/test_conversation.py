@@ -77,8 +77,21 @@ class AnimationTests(unittest.TestCase):
         fist = np.array([row[1] for row in frames]).reshape(-1,21,2)
         self.assertTrue((palm[8:36,9,1] >= fist[8:36,17,1]+8).all())
 
+    def test_playback_words_are_animated_and_excluded_from_recognizer(self):
+        from scripts import build_conversation as builder
+        import json
+        entries = json.loads((DATA / 'manifest.json').read_text())['entries']
+        bundle = builder.motion(entries)
+        self.assertIn('PLEASE', bundle)
+        self.assertIn('TEACHER', bundle)
+        # recognizer vocabulary is words.json / fit() labels; playback words have no label_id
+        import json as _json
+        words = _json.loads((ROOT / 'build' / 'conversation' / 'words.json').read_text())
+        self.assertNotIn('PLEASE', words)
+        self.assertNotIn('TEACHER', words)
     def test_only_complete_dev_words_are_animated(self):
         from scripts import build_conversation as builder
+        import json
         entries = json.loads((DATA / 'manifest.json').read_text())['entries']
         bundle = builder.motion(entries)
         self.assertTrue({'HELP','WAIT','TOMORROW','YES','NO','WHERE','TODAY','THANK_YOU'} <= set(bundle))

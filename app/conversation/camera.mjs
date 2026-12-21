@@ -1,4 +1,4 @@
-import {names,quick} from './phrases.mjs';
+import {names,quick,playbackOnly} from './phrases.mjs';
 import {guess} from './words.mjs';
 
 // Do not lock on a single frame, a stale image or a low-confidence gesture.
@@ -33,7 +33,7 @@ function detector(){
   }).catch(e=>{loading=null;throw e});
   return loading;
 }
-const available=Object.entries(names).filter(([k])=>!k.startsWith('@')).map(([,v])=>v).join(' · ');
+const available=Object.entries(names).filter(([k])=>!k.startsWith('@') && !playbackOnly.has(k)).map(([,v])=>v).join(' · ');
 // This layer uses the same intrinsic size and mirrored contain fit as the video.
 function handGuide(layer,video){
   const ctx=layer.getContext('2d');

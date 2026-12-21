@@ -1,8 +1,10 @@
 import {cue,names} from './phrases.mjs';
-import {portrait} from './avatar.mjs';
+import {portrait,hands} from './avatar.mjs';
 
 const $=id=>document.getElementById(id);
-const draw=portrait($('portrait'));
+const canvas=$('portrait');
+let view='character';
+let draw=view==='hands'?hands(canvas):portrait(canvas);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const motion=fetch('/talk/motion.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
 const sheet=$('sheet'), log=[];
@@ -51,6 +53,15 @@ button('zoom',()=>{
   if(pauseAt===current.length && !reduced.matches)run();
   else render(pauseAt);
 });
+function setView(mode){
+  view=mode==='hands'?'hands':'character';
+  $('characterView').setAttribute('aria-pressed',view==='character');
+  $('handsView').setAttribute('aria-pressed',view==='hands');
+  draw=view==='hands'?hands(canvas):portrait(canvas);
+  if(current.length)render(pauseAt);
+}
+button('characterView',()=>setView('character'));
+button('handsView',()=>setView('hands'));
 seek.oninput=()=>{
   halt();poster=false;pauseAt=seek.valueAsNumber/1000;
   render(pauseAt);playLabel(pauseAt===current.length?'Play again':'Resume');
@@ -161,7 +172,10 @@ button('speak',()=>{
   utter.onerror=()=>status('Could not read this aloud.');synth.speak(utter);
 });
 const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-$('mic').hidden=!Speech;
+if(!Speech){
+  $('mic').disabled=true;
+  $('mic').title='Speech recognition is not available in this browser. Please type.';
+}
 const note=$('voiceNote').textContent;
 button('mic',()=>{openPanel('voice','Speak your question');$('voiceNote').textContent=note;$('listen').disabled=false});
 button('listen',()=>{
@@ -169,7 +183,7 @@ button('listen',()=>{
   const failed=()=>{done();$('voiceNote').textContent='Could not hear a question. Check microphone access, or type instead.'};
   try{
     const asr=recognition=new Speech();asr.lang='en-IN';asr.continuous=false;asr.interimResults=false;
-    asr.onresult=e=>{$('question').value=e.results[0][0].transcript.slice(0,180);done();sheet.close();$('question').focus()};
+    asr.onresult=e=>{const transcript=e.results[0][0].transcript.slice(0,180);$('question').value=transcript;done();sheet.close();ask(transcript)};
     asr.onerror=failed;asr.onend=()=>{if(recognition===asr)failed()};
     $('voiceNote').textContent='Listening…';$('listen').disabled=true;asr.start();
   }catch{failed()}

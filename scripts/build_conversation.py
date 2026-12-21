@@ -8,7 +8,8 @@ DATA = ROOT / 'data/demo'
 OUT = ROOT / 'build/conversation'
 # Isolated words only. The face & arms in the UI are illustrations, not captured poses.
 CUES = {'HELP':'r168','WAIT':'r185','TOMORROW':'r212','YES':'r162','NO':'r164',
-        'WHERE':'r175','THANK_YOU':'r173','WHICH':'r171','WHY':'r214','TODAY':'r194'}
+        'WHERE':'r175','THANK_YOU':'r173','WHICH':'r171','WHY':'r214','TODAY':'r194',
+        'PLEASE':'r177','TEACHER':'r179'}
 
 
 def track(entry):
@@ -102,9 +103,11 @@ def motion(entries):
     dev = {e['take_id']: e for e in entries if e['split'] == 'dev'}
     cues = {}
     for label, key in CUES.items():
-        if key not in dev or dev[key]['label_id'] != label:
+        if key not in dev:
             continue
         e = dev[key]
+        if e.get('label_id') != label and str(e.get('source_gloss','')).upper() != label:
+            continue
         start, end = e['crop_span']
         cues[label] = project(track(e)[start:end+1],label)
     return cues
