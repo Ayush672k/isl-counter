@@ -19,6 +19,37 @@ class WordTests(unittest.TestCase):
         """
         subprocess.run(['node','--input-type=module','-e',script],cwd=ROOT,check=True)
 
+    def test_still_and_mirrored_input(self):
+        # Only dev trajectories; mirrors are a software check, not signer validation.
+        import subprocess
+        from scripts import build_conversation as builder
+        entries = json.loads((DATA / 'manifest.json').read_text())['entries']
+        rows = []
+        for e in entries:
+            if e['split'] != 'dev':
+                continue
+            start, end = e['crop_span']
+            track = builder.track(e)[start:end+1]
+            rows.append([[h.round(5).tolist() for h in frame if h.any()] for frame in track])
+        script = """
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {guess} from './app/conversation/words.mjs';
+          const model = JSON.parse(fs.readFileSync('build/conversation/words.json'));
+          let matched = 0;
+          for(const frames of JSON.parse(fs.readFileSync(0))) {
+            const still = Array(25).fill(frames[Math.floor(frames.length/2)]);
+            assert.equal(guess(still,model),null,'motionless input');
+            const left = frames.map(f=>f.map(h=>h.map(([x,y,z])=>[1-x,y,z])));
+            const word=guess(frames,model);
+            assert.equal(guess(left,model,true),word,'left-hand setting');
+            if(word)matched++;
+          }
+          assert.ok(matched>0);
+        """
+        subprocess.run(['node','--input-type=module','-e',script],cwd=ROOT,
+                       input=json.dumps(rows),text=True,check=True)
+
 class AnimationTests(unittest.TestCase):
     def test_only_complete_dev_words_are_animated(self):
         from scripts import build_conversation as builder

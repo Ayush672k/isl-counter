@@ -72,6 +72,7 @@ export function setup($,mode,done){
     guide([],false);feedback(null,0);meter.hidden=true;
     stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;
     $('feed').classList.remove('active');timer.hidden=true;frames=[];captureAt=0;
+    $('leftHanded').disabled=false;
     start.disabled=false;start.hidden=false;title('Turn on camera');
   };
   const reset=t=>{shut();text(t);title('Try again')};
@@ -102,7 +103,7 @@ export function setup($,mode,done){
     timer.textContent='Sign now · '+Math.max(1,Math.ceil((2300-elapsed)/1000));
     frames.push(r.landmarks.map(h=>h.map(({x,y,z})=>[x,y,z])));
     if(elapsed>=2300){
-      const word=guess(frames,model);
+      const word=guess(frames,model,$('leftHanded').checked);
       if(word)suggest(names[word]);
       else reset('No clear match. Try one word again, switch to quick gestures, or type.');
     }
@@ -119,6 +120,7 @@ export function setup($,mode,done){
   }
   async function begin(){
     if(stream && mode==='sign'){
+      $('leftHanded').disabled=true;
       frames=[];captureAt=performance.now()+1300;start.hidden=true;timer.hidden=false;
       timer.textContent='Get ready…';text('Make one sign, then lower your hands.');return;
     }

@@ -39,7 +39,22 @@ export function rank(sequence,model){
   if(!vector) return [];
   return Object.entries(model).map(([word,c])=>[word,dot(vector,c)]).sort((a,b)=>b[1]-a[1]);
 }
-export function guess(sequence,model){
+// Require sustained displacement, not just a hand shape, tracking noise or
+// one outlying frame. Scale by palm size so distance from the camera can vary.
+function hasMotion(sequence){
+  const hands=sequence.map(f=>f.filter(valid).sort((a,b)=>a[0][0]-b[0][0])[0]).filter(Boolean);
+  if(hands.length<8)return false;
+  const median=xs=>xs.sort((a,b)=>a-b)[Math.floor(xs.length/2)];
+  const minimum=.14*median(hands.map(h=>norm(diff(h[0],h[9]))));
+  const centres=[0,4,8,12,16,20].map(i=>[i,median(hands.map(h=>h[i][0])),median(hands.map(h=>h[i][1]))]);
+  const moved=hands.filter(h=>centres.filter(([i,x,y])=>Math.hypot(h[i][0]-x,h[i][1]-y)>minimum).length>=3);
+  return moved.length>=Math.max(2,hands.length*.18);
+}
+export function guess(sequence,model,leftHanded=false){
+  // Only reflect when the signer requests it. Choosing the best of two
+  // orientations can turn a weak Wait suggestion into a confident Thank you.
+  if(leftHanded)sequence=sequence.map(f=>f.filter(valid).map(h=>h.map(([x,y,z])=>[1-x,y,z])));
+  if(!hasMotion(sequence))return null;
   const best=rank(sequence,model);
   if(best.length<2) return null;
   const [[word,s], [,second]]=best;
