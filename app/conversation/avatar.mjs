@@ -1,3 +1,53 @@
+// Neutral hands and arm positions are illustrated. The stroke itself uses
+// recorded hand points. Slots are the signer's left (screen right), then right.
+const resting=[-1,1].map(d=>[0,0, 10,-7,20,-13,32,-16,41,-13,
+  33,-7,49,-8,61,-5,69,0, 35,0,52,1,63,5,70,10,
+  33,7,48,10,58,15,64,20, 28,13,40,17,48,22,52,27]
+  .map((v,i)=>i%2?344+v:210+d*(v-78)));
+const fingers=[17,13,9,5,1];
+const ease=t=>t*t*(3-2*t);
+function pose(row){return [row?.[0]||resting[0],row?.[1]||resting[1],
+  [row?.[2]?.[0]||fingers,row?.[2]?.[1]||fingers]]}
+// Rotate about the wrist during entry/exit instead of shrinking a turning palm
+// to a dot. The bridge is shared across adjacent words, including their layers.
+function bridge(before,after,p){
+  const a=pose(before),b=pose(after),t=ease(p);
+  if(t<=0)return a;
+  if(t>=1)return b;
+  const angle=h=>Math.atan2(h[19]-h[1],h[18]-h[0]);
+  const hands=[0,1].map(slot=>{
+    const h=a[slot],k=b[slot];if(h===k)return h;
+    const delta=angle(k)-angle(h),turn=Math.atan2(Math.sin(delta),Math.cos(delta));
+    const out=[];
+    for(const [hand,rotation,weight] of [[h,turn*t,1-t],[k,turn*(t-1),t]]){
+      const c=Math.cos(rotation),s=Math.sin(rotation);
+      for(let i=0;i<42;i+=2){
+        const x=hand[i]-hand[0],y=hand[i+1]-hand[1];
+        out[i]=(out[i]??0)+weight*(hand[0]+x*c-y*s);
+        out[i+1]=(out[i+1]??0)+weight*(hand[1]+x*s+y*c);
+      }
+    }
+    return out;
+  });
+  return [...hands,t<.5?a[2]:b[2]];
+}
+// Slope-limited cubic interpolation: stay inside the recorded segment even
+// when the wrist reverses direction or the fingers meet.
+function curve(a,b,c,d,t){
+  const tangent=(l,r)=>l*r>0?2*l*r/(l+r):0;
+  return b+(c-b)*ease(t)+t*(1-t)*((1-t)*tangent(b-a,c-b)-t*tangent(c-b,d-c));
+}
+export function poseAt(frames,t,previous=null,next=null){
+  if(!frames?.length)return pose();
+  const lead=.16, tail=1-lead;
+  if(t<lead)return bridge(previous?.at(-1),frames[0],previous?.length ? .5+.5*t/lead : t/lead);
+  if(t>tail)return bridge(frames.at(-1),next?.[0],(next?.length ? .5 : 1)*((1-(1-t)/lead)));
+  const u=(t-lead)/(tail-lead)*(frames.length-1),i=Math.floor(u),f=u-i;
+  const [a,b,c,d]=[-1,0,1,2].map(j=>pose(frames[Math.min(frames.length-1,Math.max(0,i+j))]));
+  const hands=[0,1].map(k=>b[k].map((v,j)=>curve(a[k][j],v,c[k][j],d[k][j],f)));
+  return [...hands,f<.5?b[2]:c[2]];
+}
+
 // Original flat illustration. Only the 21 points of each hand are motion data.
 const paper='#fff9ed',hair='#202f38',shine='#3d4650',skin='#e89a6c',light='#ffb682',edge='#9b5139',shadow='#cc7453',jade='#087465',deep='#09584f',gold='#ffba43';
 export function portrait(canvas){
@@ -42,29 +92,38 @@ export function portrait(canvas){
     path('M210 222V390',null,'#369987',2);for(const y of [248,292,336])oval(211,y,3.5,3.5,'#a9e1cb');
     path('M259 264h21v15l-11 6-10-6z','#0c6154');path('M264 270h11',null,'#65b99e',2);
   }
-  function arm(h,left){
-    const side=left?-1:1,x=h?h[0]:210+side*75,y=h?h[1]:417;
-    const ex=210+side*105+Math.max(-28,Math.min(28,(x-210)*.18)),ey=Math.min(361,y+90);
-    const shoulder=210+side*69;
-    const s=`M${shoulder} 239 Q${210+side*115} 264 ${ex} ${ey}`;
-    path(s,null,deep,64);path(s,null,jade,57);
-    const a=`M${ex} ${ey} L${x} ${y}`;
-    path(a,null,deep,50);path(a,null,'#12917a',44);
-    const cx=x*.62+ex*.38,cy=y*.62+ey*.38;
-    path(`M${cx} ${cy}L${x} ${y}`,null,edge,31);path(`M${cx} ${cy}L${x} ${y}`,null,skin,27);
-    path(`M${cx} ${cy}L${cx*.9+ex*.1} ${cy*.9+ey*.1}`,null,'#50bba0',49);
+  function arm(h,side){
+    const [x,y]=h,shoulder=210+side*69;
+    const ex=210+side*122+(x-210)*.16,ey=344+32*Math.tanh((y-255)/65);
+    const sleeve=`M${shoulder} 242Q${210+side*123} 268 ${ex} ${ey}`;
+    path(sleeve,null,deep,62);path(sleeve,null,jade,56);
+    // The cuff and tapered forearm follow a continuous elbow-to-wrist vector.
+    const len=Math.hypot(x-ex,y-ey),theta=Math.atan2(y-ey,x-ex);
+    c.save();c.translate(ex,ey);c.rotate(theta);
+    const cuff=len*.34;
+    path(`M0 0H${cuff}`,null,deep,51);path(`M0 0H${cuff}`,null,'#118673',46);
+    path(`M${cuff} -17 Q${len*.8} -15 ${len} -11 A11 11 0 0 1 ${len} 11 Q${len*.75} 13 ${cuff} 17Z`,skin,edge,2.6);
+    path(`M${cuff+5} 13 L${len-6} 9`,null,'#d57f57',3.5);
+    box(cuff-12,-25,18,50,7,deep);box(cuff-11,-24,15,48,6,'#57c6a9');
+    c.restore();
   }
-  function hand(h){
-    const pt=i=>`${h[i*2]} ${h[i*2+1]}`;
-    const palm=[0,1,2,5,9,13,17,0].map((i,k)=>(k?'L':'M')+pt(i)).join(' ')+'Z';
-    path(palm,skin,edge,19);path(palm,skin,skin,15);
-    for(const i of [17,13,9,5,1]){
-      const s=`M${pt(i)}L${pt(i+1)}L${pt(i+2)}L${pt(i+3)}`;
-      const w=i===1?13:i===17?9.5:11;
-      path(s,null,edge,w+3.2);path(s,null,light,w);
-      oval(h[(i+3)*2],h[(i+3)*2+1],w*.32,w*.32,'#ffc496');
+  function hand(h,order){
+    const point=i=>`${h[i*2]} ${h[i*2+1]}`;
+    const mid=(i,j)=>`${(h[i*2]+h[j*2])/2} ${(h[i*2+1]+h[j*2+1])/2}`;
+    const outline=[0,1,2,5,9,13,17,0];
+    const palm=outline.map((i,k)=>(k?'L':'M')+point(i)).join(' ')+'Z';
+    const span=Math.hypot(h[10]-h[34],h[11]-h[35]);
+    const width=Math.min(11,Math.max(8,span*.29));
+    path(palm,skin,edge,17);path(palm,skin,skin,12);
+    oval(h[0],h[1],10,10,skin);
+    for(const base of order){
+      const i=base,w=width*(i===1?1.22:i===17 ? .83 : 1);
+      const s=`M${point(i)} Q${point(i+1)} ${mid(i+1,i+2)} Q${point(i+2)} ${point(i+3)}`;
+      path(s,null,'#80432e',w+2.6);path(s,null,light,w);
+      // Blend the base into the palm; keep the tips visible over a closed fist.
+      oval(h[i*2],h[i*2+1],w*.63,w*.63,skin);
+      oval(h[i*2+6],h[i*2+7],w*.32,w*.32,'#ffcf9e');
     }
-    path(palm,skin);oval(h[0],h[1],12,10,skin);
   }
   function icon(key,t){
     const id=key==='@card';c.save();c.translate(208,286-10*Math.sin(t*Math.PI));c.rotate(.09*Math.cos(t*Math.PI*2));
@@ -73,11 +132,20 @@ export function portrait(canvas){
     for(let i=0;i<3;i++)box(id?0:-62,-18+i*20,(id?62:122)-(i===2?22:0),7,4,i?'#92bab2':deep);
     sparkle(97,-54,1,paper);c.restore();
   }
-  return function render(frames,t=.5,illustration=null,blink=false){
-    c.clearRect(-30,0,480,380);scenery();body();head(blink);
-    const u=t*((frames?.length||1)-1),a=frames?.[Math.floor(u)],b=frames?.[Math.ceil(u)];
-    const hands=[1,0].map(i=>a?.[i]&&b?.[i]?a[i].map((v,j)=>v+(b[i][j]-v)*(u%1)):a?.[i]||b?.[i]);
-    hands.forEach((h,i)=>arm(h,i===0));hands.filter(Boolean).reverse().forEach(hand);
+  return function render(frames,t=.5,illustration=null,blink=false,options={}){
+    c.clearRect(-30,0,480,380);c.save();
+    const hands=poseAt(frames,t,options.previous,options.next);
+    if(options.zoom){
+      box(-30,0,480,380,0,'#103f3d');
+      c.translate(210,190);c.scale(1.5,1.5);c.translate(-210,-259);
+    }else{
+      scenery();body();
+      c.save();c.translate(210,190);c.rotate(.016*Math.sin(2*Math.PI*t));
+      c.translate(-210,-190);head(blink);c.restore();
+    }
+    arm(hands[0],1);arm(hands[1],-1);
+    for(const slot of [0,1]) hand(hands[slot],hands[2][slot]);
     if(illustration)icon(illustration,t);
+    c.restore();
   };
 }
