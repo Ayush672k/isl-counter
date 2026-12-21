@@ -15,22 +15,47 @@ function playLabel(text){
   $('play').querySelector('span').textContent=text;
   $('play').querySelector('path').setAttribute('d',active?'M8 5v14m8-14v14':'M3 10a9 9 0 1 1 1 7M3 4v6h6');
 }
+const seek=$('seek');
+let zoom=false;
 function run(offset=0){
+  if(!current.length)return;
   halt();active=true;playLabel('Pause');
-  const length=slow?3300:2150, start=performance.now()-offset*length;
+  if(offset===current.length)offset=0;
+  const length=slow?3850:2400, start=performance.now()-offset*length;
   function tick(now){
-    pauseAt=Math.max(0,(now-start)/length);
-    if(pauseAt>=current.length){
-      halt();pauseAt=0;render(current.length-.5);playLabel('Play again');return;
-    }
-    render(pauseAt);raf=requestAnimationFrame(tick);
+    pauseAt=Math.min(current.length,Math.max(0,(now-start)/length));
+    render(pauseAt);
+    if(pauseAt>=current.length){halt();playLabel('Play again');return}
+    raf=requestAnimationFrame(tick);
   }
   raf=requestAnimationFrame(tick);
 }
 button('play',()=>{if(active){halt();playLabel('Resume')}else run(pauseAt)});
-button('slow',()=>{slow=!slow;$('slow').setAttribute('aria-pressed',slow);run()});
+button('slow',()=>{
+  slow=!slow;$('slow').setAttribute('aria-pressed',slow);
+  if(active)run(pauseAt);
+  else if(pauseAt===current.length && !reduced.matches)run();
+});
+function setZoom(value){
+  zoom=value;
+  $('zoom').setAttribute('aria-pressed',zoom);
+  $('zoom').querySelector('span').textContent=zoom?'Full view':'Hands';
+  $('zoom').title=zoom?'Show the full guide':'Enlarge hands';
+  $('zoom').setAttribute('aria-label',$('zoom').title);
+  $('stage').querySelector('.art').classList.toggle('closeup',zoom);
+}
+button('zoom',()=>{
+  setZoom(!zoom);
+  if(pauseAt===current.length && !reduced.matches)run();
+  else render(pauseAt);
+});
+seek.oninput=()=>{
+  halt();pauseAt=seek.valueAsNumber/1000;
+  render(pauseAt);playLabel(pauseAt===current.length?'Play again':'Resume');
+};
 async function present(text,answer=false,forced){
   const turn=++epoch;halt();pauseAt=0;status('');speechSynthesisSafe()?.cancel();
+  setZoom(false);$('zoom').hidden=$('timeline').hidden=true;
   $('stage').classList.toggle('answered',answer);
   $('role').lastElementChild.textContent=answer?'Student reply':forced?'Word guide':'Front desk';
   $('context').hidden=!answer;$('context').textContent=answer?question:'';
@@ -47,14 +72,23 @@ async function present(text,answer=false,forced){
     return;
   }
   $('play').hidden=$('slow').hidden=$('word').hidden=false;
+  $('timeline').hidden=false;seek.max=String(current.length*1000);
+  $('zoom').hidden=!current.some(key=>data[key]);
   render=at=>{
-    const key=current[Math.floor(at)], picture=key.startsWith('@');
+    const index=Math.min(current.length-1,Math.floor(at));
+    const key=current[index],picture=key.startsWith('@'),t=at-index;
     const label=(picture?'Picture':'ISL word')+' · '+names[key];
     if($('word').textContent!==label)$('word').textContent=label;
-    const t=at%1;
-    draw(data[key],t,picture?key:null,t>.78&&t<.83);
+    const part=current.length>1 ? `${index+1} / ${current.length}` : '';
+    if($('part').textContent!==part)$('part').textContent=part;
+    seek.valueAsNumber=Math.round(at*1000);
+    seek.setAttribute('aria-valuetext',`${names[key]}, ${Math.round(t*100)}%`);
+    draw(data[key],t,picture?key:null,t>.845&&t<.89,{
+      previous:data[current[index-1]],next:data[current[index+1]],zoom,
+    });
   };
-  render(.5);if(reduced.matches)playLabel('Play');else run();
+  if(reduced.matches){pauseAt=.5;render(pauseAt);playLabel('Play')}
+  else {render(0);run()}
 }
 function remember(who,text){
   log.push({who,text});$('count').hidden=false;$('count').textContent=log.length;

@@ -14,12 +14,13 @@
 <main>
 <section id="stage" aria-label="Current message">
 <div class="art"><canvas id="portrait" width="960" height="760" aria-label="Illustrated guide showing the current word"></canvas>
-<span id="word" aria-live="polite" hidden></span></div>
+<button id="zoom" aria-label="Enlarge hands" title="Enlarge hands" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg><span>Hands</span></button></div>
 <div class="message">
 <div id="context" hidden></div>
-<div class="role" id="role"><i></i><span>Front desk</span></div>
+<div class="byline"><div class="role" id="role"><i></i><span>Front desk</span></div><span id="word" aria-live="polite" hidden></span></div>
 <h1 id="message" aria-live="polite">Do you need help?</h1>
 <div class="tools"><button id="play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6m1 0v6l5-3z"/></svg><span>Play again</span></button><button id="slow" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3Zm9-4 4-5"/></svg>Slower</button><button id="speak" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>Read aloud</button></div>
+<div id="timeline" hidden><input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Animation position"><span id="part"></span></div>
 <p id="caption" hidden>Text only · No matching animated word.</p>
 </div>
 </section>
@@ -36,7 +37,7 @@
 <footer><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2ZM7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></svg>Camera stays on this device</span><button id="vocab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 3 6 3 2 4v15q6-2 10 1 4-3 10-1V4q-6-1-10 2v14"/></svg>Word guide</button></footer>
 </main>
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheetHead"><h2 id="sheetTitle"></h2><button id="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
-<section id="info" hidden><p>Type a question or choose a prompt. The full sentence stays on screen while the guide shows up to five matching words. An ID card or a document appears as a picture.</p>
+<section id="info" hidden><p>Type a question or choose a prompt. The full sentence stays on screen while the guide shows up to five matching words. Tap Hands for a closer look or drag the slider to pause on a hand shape. An ID card or a document appears as a picture.</p>
 <p><strong>Reply with camera</strong> reads four quick gestures, or one experimental Indian Sign Language word at a time. Check the suggestion before showing it. You can always type instead.</p>
 <p>The guide uses projected hand movements, not full ISL grammar, facial cues or a verified interpreter. For important information, check with the person directly.</p>
 <p class="small">Word motion: ISL500/ISL-DATA · closed academic demonstration. Vision: MediaPipe (<a href="/talk/Apache.txt">license</a>). DM Sans (<a href="/talk/OFL.txt">license</a>).</p></section>
