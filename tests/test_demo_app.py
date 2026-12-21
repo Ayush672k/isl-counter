@@ -519,6 +519,8 @@ class DemoServerTests(unittest.TestCase):
         self.assertEqual(st,200)
         self.assertIn(b'Reply with camera', body)
         self.assertIn(b'Ask a question', body)
+        self.assertIn(b'<progress id="holdMeter"',body)
+        self.assertIn(b'<canvas id="focusHand"',body)
         self.assertNotIn(b'Replay A',body)
         self.assertNotIn(b'Macro-F1',body)
         policy=headers['content-security-policy']

@@ -21,4 +21,26 @@ assert.equal(read('No',800),null);
 for(let t=900;t<1600;t+=100)assert.equal(read('No',t),null);
 assert.equal(read('No',1600),'No');
 assert.equal(read('No',3100),null);
+
+// One missing detection should pause progress, not lose a valid hold.
+const steady = hold();
+for (const t of [0,120,240,360,480]) assert.equal(steady('Wait',t),null);
+assert.equal(steady(null,540),null);
+for (const t of [620,730,850]) assert.equal(steady('Wait',t),null);
+assert.equal(steady('Wait',965),'Wait');
+
+const changes=[];
+const check=hold((label,p)=>changes.push([label,p]));
+for (let t=0;t<=600;t+=100) check('Yes',t);
+assert.deepEqual(changes.at(-1),['Yes',.75]);
+assert.equal(check(null,650,true),null); // second hand breaks the hold
+assert.deepEqual(changes.at(-1),[null,0]);
+assert.equal(check('Yes',700),null);
+assert.equal(check('Yes',800),null);
+check('No',880);
+assert.deepEqual(changes.at(-1),['No',0]);
+check(null,920);check(null,990);
+assert.deepEqual(changes.at(-1),[null,0]);
+for(const t of [1100,1500,1900,1900])assert.equal(check('No',t),null);
+assert.deepEqual(changes.at(-1),['No',0]);
 console.log('Phrase, gesture and stability checks passed');

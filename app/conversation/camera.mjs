@@ -2,12 +2,23 @@ import {names,quick} from './phrases.mjs';
 import {guess} from './words.mjs';
 
 // Do not lock on a single frame, a stale image or a low-confidence gesture.
-export function hold(){
-  let last=null, start=0, seen=0, previous=0;
-  return (label,now)=>{
-    if(!label || label!==last || now-previous>420){last=label;start=now;seen=0}
-    previous=now;seen++;
-    return label && seen>=5 && now-start>=800?label:null;
+export function hold(show=()=>{}){
+  let last=null, elapsed=0, seen=0, previous=null, missed=false;
+  return (label,now,ambiguous=false)=>{
+    const gap=now-previous;
+    // A single dropped detection can pause a hold, but never add time to it.
+    if(!label && last && !missed && gap>0 && gap<=210 && !ambiguous){
+      missed=true;
+      return null;
+    }
+    const continues=last && label===last && !ambiguous && gap>0 && gap<=(missed?260:420);
+    if(!continues){elapsed=0;seen=0;last=ambiguous?null:label}
+    else if(!missed)elapsed+=gap;
+    missed=false;previous=now;
+    if(last)seen++;
+    const fraction=Math.min(1,elapsed/800,seen/5);
+    show(last,fraction);
+    return fraction===1?last:null;
   };
 }
 let loading;
@@ -23,13 +34,42 @@ function detector(){
   return loading;
 }
 const available=Object.entries(names).filter(([k])=>!k.startsWith('@')).map(([,v])=>v).join(' · ');
+// This layer uses the same intrinsic size and mirrored contain fit as the video.
+function handGuide(layer,video){
+  const ctx=layer.getContext('2d');
+  return (hands,locked)=>{
+    const w=video.videoWidth,h=video.videoHeight;
+    if(!w || !h)return;
+    if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h}
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle=locked?'#70ffdb':'#fff';ctx.lineCap='round';
+    ctx.lineWidth=Math.max(2,w/170);ctx.shadowColor='#062e29';ctx.shadowBlur=4;
+    const pad=Math.min(w,h)*.045;
+    for(const hand of hands){
+      const xs=hand.map(p=>p.x*w),ys=hand.map(p=>p.y*h);
+      const x0=Math.max(5,Math.min(...xs)-pad),x1=Math.min(w-5,Math.max(...xs)+pad);
+      const y0=Math.max(5,Math.min(...ys)-pad),y1=Math.min(h-5,Math.max(...ys)+pad);
+      ctx.beginPath();
+      for(const [x,dx] of [[x0,pad],[x1,-pad]])for(const [y,dy] of [[y0,pad],[y1,-pad]]){
+        ctx.moveTo(x+dx,y);ctx.quadraticCurveTo(x,y,x,y+dy);
+      }
+      ctx.stroke();
+    }
+  };
+}
 export function setup($,mode,done){
   const video=$('video'), start=$('start'), timer=$('timer'), hint=$('hint');
   const text=t=>{if(hint.textContent!==t)hint.textContent=t};
   let stream, ticket=0, raf, idle, frames=[], read, lastFrame, lastVideo, captureAt, model, task;
+  const guide=handGuide($('focusHand'),video),meter=$('holdMeter');
+  const feedback=(label,progress)=>{
+    meter.value=progress;
+    for(const tile of $('gestures').children)tile.classList.toggle('tracking',tile.dataset.label===label);
+  };
   const title=t=>{start.querySelector('span').textContent=t};
   const shut=()=>{
     ticket++;clearTimeout(idle);cancelAnimationFrame(raf);
+    guide([],false);feedback(null,0);meter.hidden=true;
     stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;
     $('feed').classList.remove('active');timer.hidden=true;frames=[];captureAt=0;
     start.disabled=false;start.hidden=false;title('Turn on camera');
@@ -45,14 +85,18 @@ export function setup($,mode,done){
   const suggest=label=>{shut();done(label,mode)};
   function result(r,now){
     if(mode==='fast'){
-      const g=r.gestures.length===1?r.gestures[0][0]:null;
+      const g=r.landmarks.length===1 && r.gestures.length===1?r.gestures[0][0]:null;
       const label=quick(g?.categoryName,g?.score);
-      const held=read(label,now);
+      const held=read(label,now,r.landmarks.length>1);
+      guide(r.landmarks,label);
       text(label?`Hold still… ${label}`:r.landmarks.length>1?'Show just one hand.':r.landmarks.length?'Try facing your hand toward the camera.':'Show one of the gestures below.');
       if(held)suggest(held);
       return;
     }
-    if(!captureAt)return;
+    guide(r.landmarks,captureAt && now>=captureAt);
+    if(!captureAt){
+      text(r.landmarks.length?'Hand in view. Tap Start signing when ready.':'Bring your hand into view to check the framing.');return;
+    }
     const elapsed=now-captureAt;
     if(elapsed<0){timer.textContent='Get ready…';return}
     timer.textContent='Sign now · '+Math.max(1,Math.ceil((2300-elapsed)/1000));
@@ -92,7 +136,7 @@ export function setup($,mode,done){
       await video.play();if(id!==ticket)return;
       start.disabled=false;start.hidden=mode==='fast';title('Start signing');
       text(mode==='fast'?'Hold one gesture.':'Ready? Tap Start signing for a short countdown.');
-      read=hold();lastFrame=0;lastVideo=-1;
+      meter.hidden=mode!=='fast';read=hold(feedback);lastFrame=0;lastVideo=-1;
       idle=setTimeout(()=>reset('Camera paused for privacy. Try again or type.'),45000);loop(id);
     }catch(e){
       if(id!==ticket)return;

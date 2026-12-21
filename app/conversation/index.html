@@ -49,8 +49,8 @@
 <button class="primary" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5L20 6"/></svg>Show reply</button><button type="button" id="retry" class="secondary" hidden>Try again</button></form></section>
 <section id="capture" hidden><p class="quote"></p>
 <div class="switch"><button id="fast" aria-pressed="true">Quick gestures</button><button id="sign" aria-pressed="false">ISL word · Beta</button></div>
-<div id="feed"><video id="video" muted autoplay playsinline></video><div id="aim"></div><span id="timer" hidden></span></div>
-<p id="hint" role="status"></p><div id="gestures"><span>👍 <b>Yes</b></span><span>👎 <b>No</b></span><span>✋ <b>Wait</b></span><span>☝️ <b>Question</b></span></div>
+<div id="feed"><video id="video" muted autoplay playsinline></video><canvas id="focusHand" aria-hidden="true"></canvas><progress id="holdMeter" max="1" value="0" aria-label="Gesture hold progress" hidden></progress><span id="timer" hidden></span></div>
+<p id="hint" role="status"></p><div id="gestures"><span data-label="Yes">👍 <b>Yes</b></span><span data-label="No">👎 <b>No</b></span><span data-label="Wait">✋ <b>Wait</b></span><span data-label="I have a question">☝️ <b>Question</b></span></div>
 <div id="signHelp" hidden><p>Sign one word with your right hand or both hands. Start with hands lowered, then bring them into view.</p><p class="small" id="wordList"></p></div>
 <button id="start" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm13 5 6-4v12l-6-4"/></svg><span>Turn on camera</span></button><button id="fallback" class="secondary">Type instead</button>
 </section></dialog>
