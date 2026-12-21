@@ -503,6 +503,17 @@ class DemoServerTests(unittest.TestCase):
 
     # ---------- static UI, security, reset ----------
 
+    def test_local_conversation_runtime(self):
+        for file, mime in [('vision_bundle.mjs','text/javascript'), ('vision_wasm_internal.wasm','application/wasm'),
+                           ('gesture_recognizer.task','application/octet-stream'), ('motion.json','application/json'),
+                           ('words.json','application/json'), ('dm.woff2','font/woff2')]:
+            st,hdr,raw,_ = self.get('/talk/'+file)
+            self.assertEqual(st,200,file)
+            self.assertTrue(hdr['content-type'].startswith(mime))
+            self.assertGreater(len(raw),1000)
+        for path in ['/talk/','/talk/../app/server.py','/talk/index.html','/talk/manifest.json','/talk/words.json.gz']:
+            self.assertEqual(self.get(path)[0],404,path)
+
     def test_static_assets_csp_and_no_directory_listing(self):
         st, hdr, raw, _ = self.get("/")
         self.assertEqual(st, 200)

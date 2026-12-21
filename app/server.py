@@ -530,7 +530,8 @@ class Handler(BaseHTTPRequestHandler):
     def _send(self, status, body_bytes, content_type, extra_headers=None, is_head=False):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
-        self.send_header("Cache-Control", "no-store")
+        if not extra_headers or "Cache-Control" not in extra_headers:
+            self.send_header("Cache-Control", "no-store")
         if extra_headers:
             for k, v in extra_headers.items():
                 self.send_header(k, v)
@@ -563,6 +564,9 @@ class Handler(BaseHTTPRequestHandler):
         if ".." in path:
             self._json(404, {"error": "not found"})
             return
+        if path.startswith("/talk/"):
+            from app.conversation_assets import serve
+            return serve(self, path[6:])
         if path == "/":
             idx = UI_DIR / "index.html"
             if idx.is_file():
