@@ -514,8 +514,23 @@ class DemoServerTests(unittest.TestCase):
         for path in ['/talk/','/talk/../app/server.py','/talk/index.html','/talk/manifest.json','/talk/words.json.gz']:
             self.assertEqual(self.get(path)[0],404,path)
 
+    def test_conversation_is_the_front_door(self):
+        st, headers, body, _ = self.get("/")
+        self.assertEqual(st,200)
+        self.assertIn(b'Reply with camera', body)
+        self.assertIn(b'Ask a question', body)
+        self.assertNotIn(b'Replay A',body)
+        self.assertNotIn(b'Macro-F1',body)
+        policy=headers['content-security-policy']
+        self.assertIn("'wasm-unsafe-eval'",policy)
+        self.assertIn("connect-src 'self'",policy)
+        self.assertNotIn("'unsafe-inline'",policy)
+        self.assertEqual(self.get('/lab')[0],200)
+        for name in ['style.css','mark.svg','phrases.mjs','avatar.mjs','talk.mjs','camera.mjs','words.mjs']:
+            self.assertEqual(self.get('/talk/'+name)[0],200,name)
+
     def test_static_assets_csp_and_no_directory_listing(self):
-        st, hdr, raw, _ = self.get("/")
+        st, hdr, raw, _ = self.get("/lab")
         self.assertEqual(st, 200)
         self.assertTrue(hdr.get("content-type", "").startswith("text/html"))
         self.assertEqual(hdr.get("content-security-policy"), CSP)
@@ -560,7 +575,7 @@ class DemoServerTests(unittest.TestCase):
         self.assertEqual(h1, h2)
 
     def test_ui_static_truth(self):
-        _st, _h, html_b, _ = self.get("/")
+        _st, _h, html_b, _ = self.get("/lab")
         _st, _h, js_b, _ = self.get("/demo.js")
         _st, _h, css_b, _ = self.get("/demo.css")
         html = html_b.decode("utf-8")

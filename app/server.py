@@ -568,6 +568,16 @@ class Handler(BaseHTTPRequestHandler):
             from app.conversation_assets import serve
             return serve(self, path[6:])
         if path == "/":
+            from app.conversation_assets import UI
+            policy = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; "
+                      "connect-src 'self'; media-src 'self' blob:; object-src 'none'; "
+                      "base-uri 'none'; form-action 'none'; frame-ancestors 'self'")
+            self._send(200, (UI / "index.html").read_bytes(), "text/html; charset=utf-8", {
+                "Content-Security-Policy": policy,
+                "Permissions-Policy": "camera=(self), microphone=(self), geolocation=()",
+                "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer"})
+            return
+        if path in ("/lab", "/lab/"):
             idx = UI_DIR / "index.html"
             if idx.is_file():
                 try:

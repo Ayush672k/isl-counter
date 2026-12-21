@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ishara · Campus desk</title>
+<link rel="icon" href="/talk/mark.svg"><link rel="preload" href="/talk/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/talk/style.css"><script type="module" src="/talk/talk.mjs"></script>
+</head>
+<body>
+<header><div class="brand"><img src="/talk/mark.svg" alt="" width="43" height="43">Ishara<span>Campus desk</span></div>
+<nav aria-label="Conversation tools"><button id="how" aria-label="How it works"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-12-2a3 3 0 1 1 5 2q-2 1-2 2m0 3v.1"/></svg><span>How it works</span></button>
+<button id="history" aria-label="Conversation history"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9.5 9A12 12 0 0 1 7 19.4L2 21l1.6-5A9 9 0 1 1 21 11.5M8 10h8m-8 4h5"/></svg><span>History</span><b id="count" hidden></b></button>
+<button id="new" class="outline" aria-label="New conversation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New chat</span></button></nav></header>
+<main>
+<section id="stage" aria-label="Current message">
+<div class="art"><canvas id="portrait" width="960" height="760" aria-label="Illustrated guide showing the current word"></canvas>
+<span id="word" aria-live="polite" hidden></span></div>
+<div class="message">
+<div id="context" hidden></div>
+<div class="role" id="role"><i></i><span>Front desk</span></div>
+<h1 id="message" aria-live="polite">Do you need help?</h1>
+<div class="tools"><button id="play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6m1 0v6l5-3z"/></svg><span>Play again</span></button><button id="slow" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3Zm9-4 4-5"/></svg>Slower</button><button id="speak" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>Read aloud</button></div>
+<p id="caption" hidden>Text only · No matching animated word.</p>
+</div>
+</section>
+<section class="compose" aria-label="Send a message">
+<div class="ask"><h2>Ask a question</h2>
+<form id="form"><input id="question" autocomplete="off" maxlength="180" placeholder="Type a message…" aria-label="Your question" required>
+<button type="button" id="mic" aria-label="Dictate a question" title="Dictate a question" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11v1a7 7 0 0 0 14 0v-1m-7 8v3"/></svg></button>
+<button class="primary send" type="submit" aria-label="Show question"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></form>
+<div class="chips" id="presets"><button data-text="Do you need help?"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-12-2a3 3 0 1 1 5 2q-2 1-2 2m0 3v.1"/></svg>Help</button><button data-text="Please show your student ID."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM6 16q2-4 5 0m-1-6a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Zm4 0h4m-4 4h3"/></svg>Student ID</button><button data-text="Please wait here."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-9-5v5l3 2"/></svg>Wait here</button><button data-text="Can you come back tomorrow?"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3zM7 3v5m10-5v5M3 11h18m-13 5h3"/></svg>Tomorrow</button></div>
+</div>
+<div class="answer"><h2>Give a reply</h2><button id="camera" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm13 5 6-4v12l-6-4"/></svg>Reply with camera</button><button class="secondary" id="type"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18q1 0 1 1v12q0 1-1 1H3q-1 0-1-1V6q0-1 1-1Zm3 4h.1M10 9h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M8 15h8"/></svg>Type a reply</button></div>
+</section>
+<p id="status" role="status"></p>
+<footer><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2ZM7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></svg>Camera stays on this device</span><button id="vocab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 3 6 3 2 4v15q6-2 10 1 4-3 10-1V4q-6-1-10 2v14"/></svg>Word guide</button></footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheetHead"><h2 id="sheetTitle"></h2><button id="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<section id="info" hidden><p>Type a question or choose a prompt. The full sentence stays on screen while the guide shows up to five matching words. An ID card or a document appears as a picture.</p>
+<p><strong>Reply with camera</strong> reads four quick gestures, or one experimental Indian Sign Language word at a time. Check the suggestion before showing it. You can always type instead.</p>
+<p>The guide uses projected hand movements, not full ISL grammar, facial cues or a verified interpreter. For important information, check with the person directly.</p>
+<p class="small">Word motion: ISL500/ISL-DATA · closed academic demonstration. Vision: MediaPipe (<a href="/talk/Apache.txt">license</a>). DM Sans (<a href="/talk/OFL.txt">license</a>).</p></section>
+<section id="guide" hidden><p>Choose a word to see its motion. These are isolated examples, not complete sentences.</p><div id="words" class="chips"></div></section>
+<section id="log" hidden><ol id="entries"></ol><p class="small">Only in this tab. Starting a new chat clears these messages.</p></section>
+<section id="fresh" hidden><p>This clears the conversation from this tab.</p><button class="primary" id="clear">Start fresh</button></section>
+<section id="voice" hidden><p id="voiceNote">Your browser may send audio to its speech service. Dictate a question, then review the text before you show it.</p><button class="primary" id="listen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11v1a7 7 0 0 0 14 0v-1m-7 8v3"/></svg>Start dictation</button></section>
+<section id="reply" hidden><p class="quote"></p><form id="replyForm"><label for="replyText" id="review">Your reply</label><textarea rows="2" id="replyText" maxlength="180" required placeholder="Type your answer…"></textarea>
+<div class="chips" id="answers"><button type="button">Yes</button><button type="button">No</button><button type="button">Where?</button><button type="button">Thank you</button></div>
+<button class="primary" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5L20 6"/></svg>Show reply</button><button type="button" id="retry" class="secondary" hidden>Try again</button></form></section>
+<section id="capture" hidden><p class="quote"></p>
+<div class="switch"><button id="fast" aria-pressed="true">Quick gestures</button><button id="sign" aria-pressed="false">ISL word · Beta</button></div>
+<div id="feed"><video id="video" muted autoplay playsinline></video><div id="aim"></div><span id="timer" hidden></span></div>
+<p id="hint" role="status"></p><div id="gestures"><span>👍 <b>Yes</b></span><span>👎 <b>No</b></span><span>✋ <b>Wait</b></span><span>☝️ <b>Question</b></span></div>
+<div id="signHelp" hidden><p>Sign one word with your right hand or both hands. Start with hands lowered, then bring them into view.</p><p class="small" id="wordList"></p></div>
+<button id="start" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm13 5 6-4v12l-6-4"/></svg><span>Turn on camera</span></button><button id="fallback" class="secondary">Type instead</button>
+</section></dialog>
+</body></html>
