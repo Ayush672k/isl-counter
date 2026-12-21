@@ -1,9 +1,11 @@
 # ISL counter assistant
 
 Samsung Innovation Campus capstone, **Topic 8 · AI Sign Language Communication Assistant**.
-A **college document counter**: the clerk speaks one of six frozen messages, the app plays a
-fluent signer's recorded performance; the student signs **one** of twelve signs, the app
-shows the gloss with an explicit **Unsure — try again or type**. One laptop, offline, localhost.
+**Ishara** is the conversation demo at `/`. Type a question or use optional browser
+dictation, see full captions and animated keyword cues, and confirm a reply from the
+camera or keyboard. The four shortcut gestures are **not ISL**. Single-word ISL matching
+is experimental. The frozen offline replay workbench is now at `/lab`. The original
+six filmed phrases and twelve approved signs in the plan are targets, not delivered features.
 
 This is **not** a general ISL translator and not continuous signing recognition. The advisor's
 assessment of what "full live ISL" would take is in `docs/advisor/FULL-ISL.md`.
@@ -40,8 +42,8 @@ assessment of what "full live ISL" would take is in `docs/advisor/FULL-ISL.md`.
 
 ## Environment (start here)
 
-The 21 Dec 2026 offline demo runs on the host `python3` (3.14.9) with NumPy 2.5.5 — **no `pip
-install`**, no network, no camera/mic. From the repo root:
+See `RUNBOOK.md` for the one-time browser asset and word model builds (Node and NumPy).
+On the staged machine, from the repo root:
 
 ```bash
 python3 -m app.server      # http://127.0.0.1:8765/
@@ -54,7 +56,7 @@ interpreter note and offline checks.
 Historical scaffold note (not the demo runtime): earlier planning assumed
 `python3 -m pip install -r requirements.txt` for MediaPipe, OpenCV, Pillow and local Whisper, and a
 live-camera check (`import cv2, mediapipe`). Those packages are **not** installed or needed for the
-offline demo; do not install them to run it, and there is no live camera or microphone path.
+offline workbench. The new camera runs MediaPipe in the browser, not Python.
 
 ## First-day checklist (from PLAN.md Day 1)
 
@@ -80,7 +82,7 @@ offline demo; do not install them to run it, and there is no live camera or micr
 ## Commands
 
 ```bash
-python3 -m app.server                   # offline demo server → http://127.0.0.1:8765/
+python3 -m app.server                   # conversation: /, offline workbench: /lab
 python3 -m unittest tests.test_demo_app -v   # demo contract/integration tests (stdlib, offline)
 python3 tests/test_scaffold.py          # run scaffold smoke tests (stdlib only)
 python3 pipeline/splits.py              # validate data/processed/manifest.csv + Gate C counts

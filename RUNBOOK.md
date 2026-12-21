@@ -1,4 +1,46 @@
-# RUNBOOK — offline ISL counter demo (21 Dec 2026)
+# Ishara · two-way campus desk
+
+Open `/` on localhost or the existing private HTTPS route. Do not expose the academic
+assets publicly. Ask **Do you need help today?** and watch the Help and Today cues.
+Choose **Reply with camera → Turn on camera**. Hold a thumbs-up for a second, check
+the proposed Yes, then choose **Show reply**. A thumbs-down, open palm and upward
+index finger map to No, Wait and I have a question. These are agreed shortcuts, not ISL.
+Camera suggestions are never sent automatically. Typing is always available.
+
+For the separate **ISL word · Beta** route, use the Word guide, then open the camera,
+pick ISL word, turn it on and tap Start signing. Make a single sign during the countdown's
+capture window. The input supports ten words, not sentences. It can abstain or be wrong;
+live accuracy has not been measured. The animated hand cues use ISL500 development
+landmarks projected on an illustrated character, not a verified signer or full translation.
+ID and document are pictures only. Other unmatched text stays readable as a caption.
+
+**Privacy:** Use with permission. No recording or upload of camera frames or landmarks.
+Closing the dialog, hiding the tab, accepting a suggestion or hitting the timeout stops the
+camera. History stays in memory in the tab. Browser speech recognition is optional and may
+use the browser vendor's service; do not use it for sensitive questions. Read aloud needs
+a local English voice. For an offline demonstration use typed questions only.
+
+## One-time build on an authorized machine
+
+With `data/demo/` already staged, Python 3 + NumPy and modern Node installed:
+
+```bash
+python3 -m scripts.stage_browser       # fetch/check pinned MediaPipe + DM Sans, build time only
+python3 -m scripts.build_conversation  # generate local cues + separate in-browser model
+python3 -m unittest discover -s tests
+node tests/conversation.mjs
+python3 -m app.server                  # http://127.0.0.1:8765/
+```
+
+Both builders write to gitignored `build/conversation/`. Do not commit those files.
+The separate classifier averages normalized hand shape, bone directions, wrist motion
+and second-hand presence across five temporal bins. It uses training tracks only for
+centroids, with thresholds selected on development examples. On those same examples:
+33 known suggestions correct, 19 known abstentions, 0 wrong known, 12 other-word
+abstentions. These are calibration checks, not an independent accuracy result. No
+comparison tracks were used or rescored; `/api/results` belongs to `/lab` only.
+
+## Original offline ISL counter workbench (21 Dec 2026)
 
 One laptop, one local process, one browser screen on `127.0.0.1`. No network, no camera, no mic.
 The demo shows **typed clerk captions** plus **recorded hand-landmark replay**, not live translation.
@@ -11,7 +53,7 @@ From the repo root:
 python3 -m app.server
 ```
 
-Then open **http://127.0.0.1:8765/** in a browser on the same machine.
+Then open **http://127.0.0.1:8765/lab** in a browser on the same machine.
 The server binds `127.0.0.1` only and serves `/`, `/demo.js`, `/demo.css` plus the JSON API.
 Use `--port <n>` if 8765 is busy (`python3 -m app.server --port 8877`).
 
