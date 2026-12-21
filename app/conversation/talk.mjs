@@ -13,14 +13,16 @@ const button=(id,fn)=>$(id).addEventListener('click',fn);
 function halt(){cancelAnimationFrame(raf);active=false;}
 function playLabel(text){
   $('play').querySelector('span').textContent=text;
-  $('play').querySelector('path').setAttribute('d',active?'M8 5v14m8-14v14':'M3 10a9 9 0 1 1 1 7M3 4v6h6');
+  const idle=text==='Play again'?'M3 10a9 9 0 1 1 1 7M3 4v6h6':'M7 4v16l13-8Z';
+  $('play').querySelector('path').setAttribute('d',active?'M8 5v14m8-14v14':idle);
 }
 const seek=$('seek');
-let zoom=false;
+let zoom=false,poster=false;
 function run(offset=0){
   if(!current.length)return;
   halt();active=true;playLabel('Pause');
-  if(offset===current.length)offset=0;
+  if(poster||offset===current.length)offset=0;
+  poster=false;
   const length=slow?3850:2400, start=performance.now()-offset*length;
   function tick(now){
     pauseAt=Math.min(current.length,Math.max(0,(now-start)/length));
@@ -50,7 +52,7 @@ button('zoom',()=>{
   else render(pauseAt);
 });
 seek.oninput=()=>{
-  halt();pauseAt=seek.valueAsNumber/1000;
+  halt();poster=false;pauseAt=seek.valueAsNumber/1000;
   render(pauseAt);playLabel(pauseAt===current.length?'Play again':'Resume');
 };
 async function present(text,answer=false,forced){
@@ -87,7 +89,8 @@ async function present(text,answer=false,forced){
       previous:data[current[index-1]],next:data[current[index+1]],zoom,
     });
   };
-  if(reduced.matches){pauseAt=.5;render(pauseAt);playLabel('Play')}
+  poster=reduced.matches;
+  if(poster){pauseAt=.5;render(pauseAt);playLabel('Play')}
   else {render(0);run()}
 }
 function remember(who,text){
