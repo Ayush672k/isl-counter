@@ -14,7 +14,7 @@ Fifty-five seconds. The guide signs the question, the student replies on camera,
 
 ![The guide signs the question](docs/demo/signing.jpg)
 
-![The student replies on camera](docs/demo/camera.jpg)
+![The student replies on camera](docs/demo/reply.jpg)
 
 ![The desk](docs/demo/desk.png)
 
