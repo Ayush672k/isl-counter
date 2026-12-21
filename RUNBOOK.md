@@ -2,13 +2,17 @@
 
 Open `/` on localhost or the existing private HTTPS route. Do not expose the academic
 assets publicly. Ask **Do you need help today?** and watch the Help and Today cues.
+Use **Hands** for a close-up or drag the timeline to pause on a specific pose. Switch
+speed without losing your place. With reduced motion, press Play to start the full cue.
 Choose **Reply with camera → Turn on camera**. Hold a thumbs-up for a second, check
 the proposed Yes, then choose **Show reply**. A thumbs-down, open palm and upward
 index finger map to No, Wait and I have a question. These are agreed shortcuts, not ISL.
+The brackets show tracking, and the bar fills as the highlighted shortcut is held.
 Camera suggestions are never sent automatically. Typing is always available.
 
 For the separate **ISL word · Beta** route, use the Word guide, then open the camera,
-pick ISL word, turn it on and tap Start signing. Make a single sign during the countdown's
+pick ISL word, select left-handed mirroring if appropriate, turn on the camera and tap
+Start signing. Make a single sign during the countdown's
 capture window. The input supports ten words, not sentences. It can abstain or be wrong;
 live accuracy has not been measured. The animated hand cues use ISL500 development
 landmarks projected on an illustrated character, not a verified signer or full translation.
@@ -29,10 +33,15 @@ python3 -m scripts.stage_browser       # fetch/check pinned MediaPipe + DM Sans,
 python3 -m scripts.build_conversation  # generate local cues + separate in-browser model
 python3 -m unittest discover -s tests
 node tests/conversation.mjs
+node tests/motion.mjs
 python3 -m app.server                  # http://127.0.0.1:8765/
 ```
 
 Both builders write to gitignored `build/conversation/`. Do not commit those files.
+The motion builder suppresses isolated hand reversals, smooths dev tracks and exports
+projected coordinates and finger drawing order. The arms, resting hands and transitions
+are illustrated. The word recognizer rejects stationary input; quick shortcuts still use
+held poses. Mirroring is a coordinate transform, not validation on left-handed people.
 The separate classifier averages normalized hand shape, bone directions, wrist motion
 and second-hand presence across five temporal bins. It uses training tracks only for
 centroids, with thresholds selected on development examples. On those same examples:
