@@ -2,7 +2,7 @@
 
 **Yes, build it.** Change the exam claim from “we tested an ISL conversation” to **“we built a captioned college counter and tested an isolated ISL word recognizer on public recordings.”** The public recordings already contain signing. They can supply labelled examples and a test set. They cannot tell us whether the interface works for a student at this desk. Get mentor agreement to that narrower claim now, not on Day 20.[1][10]
 
-**The best starting point is `ISL500/ISL-DATA`, not an LLM.** Its precomputed landmarks cover **10 of the 12** proposed labels across 15 user folders. A conservative subset is **1,367 files, 29.21 MB** before negatives. Keep **all six** clerk messages as English captions, **zero** as approved ISL playback. There is one promising whole-sentence *alias*, with a concrete polarity problem to investigate.[4][5][12]
+**The best starting point is `ISL500/ISL-DATA`, not an LLM.** Its precomputed landmarks cover **most of the proposed labels** across 15 user folders. A conservative subset is **1,367 files, 29.21 MB** before negatives. Keep **all six** clerk messages as English captions, **zero** as approved ISL playback. There is one promising whole-sentence *alias*, with a concrete polarity problem to investigate.[4][5][12]
 
 **Evidence status · 16 Dec 2026.** I checked public metadata, filenames, split lists, model cards, Space source and papers. I did not run inference, train, judge signs, upload video or obtain permissions. All counts below are inventory, not accuracy; scores are other people's results. This is a proposed alternative to the full gates, not a pass or a change to the configs.[1][2][3]
 
@@ -32,7 +32,7 @@ Counts use literal gloss names ignoring case and spaces/underscores, not inferre
 | `WHERE` | 134 | — | 17 | yes | Use |
 | `DOCUMENT` | — | — | — | yes | Type; not `Paper` |
 
-Use ten labels, not twelve by fiat. If a twelve-class experiment is essential, **OFFICE** and **STUDENT** are actual additional ISL500 labels, not translations of the two missing ones. Freeze a new version and recompute support and negatives first. Do not count `Waiter` as WAIT or `Card` as student ID. Gated CISLR/iSign coverage was not assumed.[11][12][26]
+Use the frozen label set. Do not add labels by fiat. If a larger experiment is essential, **OFFICE** and **STUDENT** are actual additional ISL500 labels, not translations of missing ones. Freeze a new version and recompute support and negatives first. Do not count `Waiter` as WAIT or `Card` as student ID. Gated CISLR/iSign coverage was not assumed.[11][12][26]
 
 ### Which messages can go back in ISL?
 

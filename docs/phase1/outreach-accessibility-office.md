@@ -6,13 +6,13 @@
 
 Dear [Office name / person],
 
-I'm Ayush Kumar, a third-year B.Tech student and team lead for a Samsung Innovation Campus capstone on accessible college counters. We are building a small offline assistant for a document counter — the clerk speaks one of six short messages, the app plays a recorded fluent ISL performance of that message, and a student can answer one of twelve signs, which the app shows as a word or as "Unsure — try again or type."
+I'm Ayush Kumar, a third-year B.Tech student and team lead for a Samsung Innovation Campus capstone on accessible college counters. We are building a small offline assistant for a document counter — the clerk speaks one of six short messages, the app plays a recorded fluent ISL performance of that message, and a student can answer with a basic sign, which the app shows as a word or as "Unsure — try again or type."
 
 We are at the very beginning and we do not have any signers on the team yet — that is what this request is about.
 
 We would like to ask for your help reaching:
 
-- **one fluent ISL partner** (an ISL educator, interpreter or Deaf community member) who can co-design the six messages and twelve signs with us, help with interpretations, and possibly record the six messages on camera;
+- **one fluent ISL partner** (an ISL educator, interpreter or Deaf community member) who can co-design the messages and the basic signs with us, help with interpretations, and possibly record the six messages on camera;
 - **two Deaf ISL viewers** who are not involved in scripting the messages, to independently check what the recorded clips mean;
 - **four to six fluent ISL signers** willing to be recorded on two separate days (their recordings train and validate the recognizer).
 

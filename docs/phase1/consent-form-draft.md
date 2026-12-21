@@ -4,7 +4,7 @@
 
 ## Plain-language explanation (read aloud, in the participant's preferred language or ISL)
 
-We are a student team building a small assistive demo for a college document counter. We want to record you signing up to twelve signs and, for one performer, six short messages. The recordings stay on one college laptop and are used only for the uses you tick below. You can say no to any use, stop the session at any moment, or ask us to delete your recordings later — with no reason needed and no effect on anything else.
+We are a student team building a small assistive demo for a college document counter. We want to record you signing a short set of basic words and, for one performer, a few short messages. The recordings stay on one college laptop and are used only for the uses you tick below. You can say no to any use, stop the session at any moment, or ask us to delete your recordings later — with no reason needed and no effect on anything else.
 
 We will not record your face if you prefer; the camera shows the upper body and hands. No real identity cards, roll numbers or documents will be shown.
 

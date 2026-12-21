@@ -6,7 +6,7 @@ label, and an exact English phrase table, before any capture or training.
 
 ## The gap
 
-`config/signs.json` (12 candidate labels) and the 12 ISLRTC dictionary probe clips
+`config/signs.json` (the candidate labels) and the ISLRTC dictionary probe clips
 (`v_*.mp4`, local cache `isl_poses.zip`) share only **4 labels**:
 
 | config label | ISLRTC probe clip |
@@ -46,7 +46,7 @@ Option A proposal for sign-off (English must be ours, not a translation promise)
 
 ## Questions for the fluent lead (one line each)
 
-1. For each of the 12 labels: is this ONE sign in your local/college variety, or a multi-sign phrase?
+1. For each label: is this ONE sign in your local/college variety, or a multi-sign phrase?
 2. Permitted variants (alternate handshape, two-handed vs one, dialect)? List up to 2.
 3. Exclusions (look-alike signs or gestures that must NOT be accepted as this label)?
 4. Which ISLRTC dictionary clip matches your form, and which differs?

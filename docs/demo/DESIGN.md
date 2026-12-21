@@ -1,7 +1,7 @@
 # ISL Counter | 21 Dec 2026 · offline academic replay
 
 **Decision:** show a clerk caption and a student’s recorded hand tracks, not a live interpreter.
-Use one CPU process, no camera, no external requests. The 12 labels are the menu, not a coverage claim.
+Use one CPU process, no camera, no external requests. The labels are a menu of basic words, not a coverage claim.
 This is a build specification. Commands below define interfaces to implement, not existing executables.
 
 ## Two minutes on one screen

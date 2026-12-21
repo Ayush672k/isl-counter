@@ -6,15 +6,15 @@
 
 Dear [Association name / office bearer],
 
-We are a team of B.Tech students building a small assistive demo for a college document counter under a Samsung Innovation Campus capstone. The simple idea: the clerk says one of six short messages, and a screen plays a previously recorded fluent ISL performance of that message; a student's signed answer — one of twelve signs — is recognized by a camera and shown as a word, or as "Unsure — try again or type."
+We are a team of B.Tech students building a small assistive demo for a college document counter under a Samsung Innovation Campus capstone. The simple idea: the clerk says one of six short messages, and a screen plays a previously recorded fluent ISL performance of that message; a student's signed answer — a basic word — is recognized by a camera and shown as a word, or as "Unsure — try again or type."
 
 We are looking for fluent ISL signers to help us, and we are ready to pay for their time.
 
 **Paid roles** (travel and sitting compensated; amount and payment method agreed in advance):
 
-1. **ISL co-design partner** (one person) — reviews the six messages and twelve candidate signs so they are natural ISL, not gesture imitation; helps us avoid any sign that would be misleading or rude.
+1. **ISL co-design partner** (one person) — reviews the messages and the basic candidate signs so they are natural ISL, not gesture imitation; helps us avoid any sign that would be misleading or rude.
 2. **Recorded performer** (one person, may also be one of the signers) — records the six messages as complete natural performances on camera; we will obtain separate consent for playback/display.
-3. **Training and validation signers** (four to six people) — each signs the twelve signs several times in our laptop camera session; session A and session B are on two different days with changed conditions. Each session is about 60–90 minutes.
+3. **Training and validation signers** (four to six people) — each signs the basic words several times in our laptop camera session; session A and session B are on two different days with changed conditions. Each session is about 60–90 minutes.
 4. **Unseen signers** (two people, not involved in any earlier recording or review) — same session on a later day, recorded only for final measurement.
 5. **Independent viewers** (two people, not involved in scripting) — watch the finished message clips and tell us what they understood, without captions or hints.
 

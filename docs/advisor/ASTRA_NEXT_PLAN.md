@@ -23,7 +23,7 @@
 
 **19 Dec — optional enrollment.** Two consenting fluent adults, three takes per reviewed sign plus one development take, 10 idle and 10 unrelated signs each. Fit local centroid distance/margin on enrollment/dev only. Freeze before next session.
 
-**20 Dec — validate once.** Fresh personalized pilot session: four takes × 12 signs each, 20 new unknown and 20 idle total. Randomize trials; separate parent recordings. Same-signer only. Require macro-F1 ≥.80 counting refusals as misses, unknown accepts ≤1/20, idle 0/20 before confirmation; errors invalidate rejection pass. Otherwise manual only. Keep participant data encrypted offline; [full gates](GUIDELINES.md) unchanged.
+**20 Dec — validate once.** Fresh personalized pilot session: four takes of each basic sign, plus unknown and idle trials. Randomize trials; separate parent recordings. Same-signer only. Require macro-F1 ≥.80 counting refusals as misses, unknown accepts ≤1/20, idle 0/20 before confirmation; errors invalidate rejection pass. Otherwise manual only. Keep participant data encrypted offline; [full gates](GUIDELINES.md) unchanged.
 
 **20 Dec, spare time only — lookup.** Bridgeconn (M: 3,095 glosses) or cleared ISLRTC letter subsets (E: 12,564 labels, ~75 GB; mirror rights disputed). Compare cosine with train-only PCA whitening on frozen embeddings. E: WSLP +18.85 points on another gallery, not a forecast. Require independent queries, no self-match, recall@3 and distance cutoff; otherwise text lookup only.
 

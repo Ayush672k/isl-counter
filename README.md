@@ -2,7 +2,7 @@
 
 Samsung Innovation Campus capstone, **Topic 8 · AI Sign Language Communication Assistant**.
 
-Ishara is the campus desk. A student asks in their own words. The question stays on screen, and a 3D guide signs the reply. The student answers on camera or by typing, confirms it, and the conversation stays on this device.
+Ishara is the campus desk. A student asks in their own words. The question stays on screen, and a 3D guide signs the reply. It can sign basic words for now. The student answers on camera or by typing, confirms it, and the conversation stays on this device.
 
 **Live desk:** [open Ishara](https://ip-172-31-10-244.tail37baa4.ts.net:8448/)
 
@@ -45,7 +45,7 @@ The build plan, advisor notes and offline workbench (`/lab`) are below and in `d
 
 | Path | What lives there | Committed? |
 |---|---|---|
-| `config/` | Frozen contract: `intents.json` (6 clerk messages), `signs.json` (12 recognition labels), `contract.md` (adapter JSON) | yes |
+| `config/` | Frozen contract: `intents.json` (clerk messages), `signs.json` (basic recognition labels), `contract.md` (adapter JSON) | yes |
 | `pipeline/` | Shared code: `splits.py` (manifest rules + Gate C checks), `metrics.py` (macro-F1 + reject rates), `extract.py` (landmark contract) | yes |
 | `app/` | Offline demo app: typed/branching caption matcher + recorded-hand replay (`app/server.py`, `app/replay.py`, `app/ui/`), plus `app/assets/` for cleared clips | yes |
 | `scripts/` | Capture, annotation and build drivers | yes |
@@ -87,7 +87,7 @@ offline workbench. The new camera runs MediaPipe in the browser, not Python.
 - [ ] M1/M2/M3: build a synthetic shape-only landmark fixture and a nearest-centroid baseline; mark it **non-evidence**.
 - [ ] U1: draw the two-turn screen (clerk message → playback; camera start/stop → gloss or Unsure).
 - [ ] E1/E2: adopt the split policy in `pipeline/splits.py` and open the incident log.
-- [ ] P1: put **Gate A** on the board — nothing is recorded before six reviewed intents, twelve reviewed signs and cleared permissions.
+- [ ] P1: put **Gate A** on the board — nothing is recorded before the reviewed intents, the reviewed signs and cleared permissions.
 
 ## Ground rules (do not violate — see `docs/advisor/GUIDELINES.md`)
 
