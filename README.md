@@ -8,7 +8,9 @@ Ishara is the campus desk. A student asks in their own words. The question stays
 
 ## Film
 
-[Ishara — one desk, two ways to be heard](docs/demo/Ishara-capstone.mp4) (55 seconds, 1080p).
+<video src="https://github.com/Ayush672k/isl-counter/raw/feature/conversation-view/docs/demo/Ishara-capstone.mp4" poster="https://github.com/Ayush672k/isl-counter/raw/feature/conversation-view/docs/demo/signing.jpg" width="100%" controls playsinline></video>
+
+Fifty-five seconds. The guide signs the question, the student replies on camera, and the desk stays on this device.
 
 ![The guide signs the question](docs/demo/signing.jpg)
 
